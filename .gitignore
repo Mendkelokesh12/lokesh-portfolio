@@ -12,6 +12,12 @@ dist
 dist-ssr
 .nuxt
 .output
+.next
+out
+.turbo
+coverage
+next-env.d.ts
+*.tsbuildinfo
 *.local
 
 # Editor directories and files

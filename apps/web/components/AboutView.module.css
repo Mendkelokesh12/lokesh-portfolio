@@ -1,0 +1,12 @@
+/* Sibling/override rules from legacy AboutView.vue that are awkward as utilities. */
+.cell + .cell {
+  border-left: var(--hairline);
+}
+
+@media (max-width: 760px) {
+  .commit {
+    grid-column: 1 / -1;
+    border-left: 0 !important;
+    border-top: var(--hairline);
+  }
+}

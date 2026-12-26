@@ -1,0 +1,21 @@
+.mark {
+  animation: pv-step 6s var(--ease-out) calc(var(--i) * 1.2s) infinite;
+}
+
+@keyframes pv-step {
+  0%, 30%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  8%, 20% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mark {
+    animation: none;
+    opacity: 0.8;
+  }
+}

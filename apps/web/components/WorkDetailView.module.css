@@ -1,0 +1,27 @@
+/* Pieces of the legacy WorkDetailView scoped styles that are awkward as utilities. */
+
+.btn { transition: transform 0.16s ease-out; }
+.btn:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) { .btn:hover { transform: translateY(-1px); } }
+
+.kisan { position: relative; isolation: isolate; }
+.kisan::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 560px;
+  background-image:
+    linear-gradient(var(--color-border-glass-faint) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-border-glass-faint) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: linear-gradient(#000 40%, transparent);
+  mask-image: linear-gradient(#000 40%, transparent);
+}
+
+/* Ordered entry. `backwards` fill hands control back to the scroll reveals once done. */
+@media (prefers-reduced-motion: no-preference) {
+  .enter,
+  .head > * { animation: cs-enter 0.3s cubic-bezier(0.22, 1, 0.36, 1) var(--cs-delay, 0ms) backwards; }
+}
+@keyframes cs-enter { from { opacity: 0; transform: translateY(10px); } }

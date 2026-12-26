@@ -1,0 +1,34 @@
+# Example Render blueprint for the NestJS API (apps/api). Any Docker host works
+# (Railway, Fly.io, a VPS with Dokploy); the important bits are the Dockerfile path,
+# the repo-root build context, the health check and the env vars.
+services:
+  - type: web
+    name: portfolio-api
+    runtime: docker
+    rootDir: .
+    dockerfilePath: ./apps/api/Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    buildFilter:
+      paths:
+        - apps/api/**
+        - packages/shared/**
+        - package-lock.json
+    envVars:
+      - key: PORT
+        value: "4000"
+      - key: TRUST_PROXY
+        value: "true"
+      # Browser -> Vercel rewrite -> Render proxy -> Nest: two hops append to x-forwarded-for.
+      - key: TRUSTED_PROXY_HOPS
+        value: "2"
+      - key: GEMINI_API
+        sync: false
+      - key: GITHUB_TOKEN
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: RESEND_FROM
+        value: "Portfolio Contact Form <audit@abhay.runs-on.dev>"
+      - key: AUDIT_RECIPIENT
+        value: "lokeshmendke2003@gmail.com"

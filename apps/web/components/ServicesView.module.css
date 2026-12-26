@@ -1,0 +1,39 @@
+/* FAQ accordion state styles from legacy ServicesView.vue (parent-state driven transitions). */
+.chevron {
+  flex: none;
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.item.isOpen .chevron {
+  transform: rotate(45deg);
+}
+
+.panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows var(--duration-exit) var(--ease-out), visibility var(--duration-exit);
+}
+
+.item.isOpen .panel {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition-duration: var(--duration-fast);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chevron,
+  .panel {
+    transition: none;
+  }
+}
+
+.lineBar {
+  --p: 1;
+  display: block;
+  height: 100%;
+  background: var(--color-accent);
+  box-shadow: 0 0 10px var(--color-accent);
+  transform: scaleX(var(--p));
+  transform-origin: 0 50%;
+}

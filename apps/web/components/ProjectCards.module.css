@@ -1,0 +1,121 @@
+/* 2 + 3 bento on a 6-column track. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.card {
+  position: relative;
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  overflow: hidden;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: border-color var(--duration-quick) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.card.isFeatured,
+.isFiltered .card {
+  grid-column: span 3;
+}
+
+.body {
+  padding: 24px 24px 16px;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.isFeatured .title {
+  font-size: clamp(22px, 2.4vw, 28px);
+}
+
+.link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* The title link covers the whole card; action links sit above it. */
+.link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.media {
+  display: flex;
+  align-items: flex-end;
+  padding: 0 24px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    border-color: var(--color-phosphor-50);
+    box-shadow: 0 0 28px var(--color-phosphor-16);
+  }
+}
+
+/* Featured cards read across: copy left, product surface right. */
+@media (min-width: 1001px) {
+  .card.isFeatured,
+  .isFiltered .card {
+    flex-direction: row;
+    align-items: stretch;
+  }
+  .card.isFeatured .body,
+  .isFiltered .body {
+    flex: 1 1 58%;
+    min-width: 0;
+    padding-bottom: 24px;
+  }
+  .card.isFeatured .media,
+  .isFiltered .media {
+    flex: 1 1 42%;
+    min-width: 0;
+    padding: 40px 0 0;
+  }
+  .card.isFeatured .media :global(.pv),
+  .isFiltered .media :global(.pv) {
+    border-right: 0;
+    border-radius: 10px 0 0 0;
+  }
+}
+
+@media (max-width: 1000px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .card,
+  .isFiltered .card {
+    grid-column: span 1;
+  }
+  .card.isFeatured {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .card,
+  .isFiltered .card {
+    grid-column: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transform: none;
+  }
+}

@@ -1,0 +1,24 @@
+.waveBar {
+  flex: 1;
+  max-width: 4px;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--color-accent, #78beff);
+  transform: scaleY(var(--h));
+  animation: ip-wave 1.3s ease-in-out calc(var(--i) * -0.11s) infinite alternate;
+}
+
+@keyframes ip-wave {
+  from {
+    transform: scaleY(calc(var(--h) * 0.3));
+  }
+  to {
+    transform: scaleY(var(--h));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .waveBar {
+    animation: none !important;
+  }
+}

@@ -1,8 +1,11 @@
 .git
-.output
-.nuxt
-node_modules
-dist
-.env
-.env.*
+**/node_modules
+**/dist
+**/.next
+**/.turbo
+**/coverage
+**/.env
+**/.env.*
+!**/.env.example
+legacy
 *.log

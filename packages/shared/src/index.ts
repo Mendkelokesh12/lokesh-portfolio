@@ -1,0 +1,20 @@
+// Public entry for @portfolio/shared. Framework-agnostic: no Vue, React, Next or Nest imports.
+export * from './data/types.ts'
+export * from './data/audit.ts'
+export * from './data/dock.ts'
+export * from './data/home.ts'
+export * from './data/services.ts'
+export * from './data/work.ts'
+export * from './data/workFilters.ts'
+export * from './data/writings.ts'
+export { SITE_META } from './data/portfolio.ts'
+
+export * from './seo.ts'
+export * from './svgArtwork.ts'
+export * from './artworkRef.ts'
+export * from './artworkCatalog.ts'
+export * from './fieldNotes.ts'
+
+export * from './github.ts'
+export * from './rateLimit.ts'
+export * from './auditValidation.ts'
