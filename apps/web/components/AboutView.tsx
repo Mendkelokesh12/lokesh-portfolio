@@ -3,11 +3,9 @@
 import Link from 'next/link'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { formatAgo, type GhStatus, type Locale } from '@portfolio/shared'
-import ClientOnly from '@/components/ClientOnly'
 import SiteDock from '@/components/SiteDock'
 import SiteFooter from '@/components/SiteFooter'
 import SiteHeader from '@/components/SiteHeader'
-import HalftonePortrait3D from '@/components/three/HalftonePortrait3D'
 import { useReveals } from '@/hooks/useReveals'
 import { apiFetch } from '@/lib/api'
 import { formatIndiaTime } from '@/lib/dossier.mjs'
@@ -85,15 +83,22 @@ export default function AboutView({ locale }: { locale: Locale }) {
       <main className="page">
         <header className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-[clamp(24px,4vw,40px)] items-center pt-[clamp(32px,7vw,72px)] pb-[40px] max-[760px]:grid-cols-[minmax(0,1fr)]">
           <div className="glass relative grid place-items-center min-w-0 pt-[20px] px-[20px] pb-[48px]">
-            <div className="relative w-[min(100%,360px)] aspect-[680/840] bg-[radial-gradient(60%_55%_at_50%_42%,var(--color-phosphor-16),transparent)]">
-              <ClientOnly>
-                <HalftonePortrait3D
-                  label={fr ? 'Portrait matriciel phosphore de Lokesh Mendake' : 'Phosphor halftone portrait of Lokesh Mendake'}
-                />
-              </ClientOnly>
+            <div className="relative w-[min(100%,360px)] aspect-[3/4] overflow-hidden rounded-[12px] [border:var(--hairline)] bg-surface shadow-[0_12px_32px_rgba(0,0,0,0.45)]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/lokesh-portrait.jpg"
+                alt={fr ? 'Portrait de Lokesh Mendake' : 'Portrait of Lokesh Mendake'}
+                width={960}
+                height={1280}
+                className="block w-full h-full object-cover object-top"
+              />
+              <div
+                className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent_68%,rgba(11,11,11,0.55)_100%)]"
+                aria-hidden="true"
+              />
             </div>
             <span className="mono absolute bottom-[16px] left-1/2 [transform:translateX(-50%)] py-[4px] px-[12px] [border:var(--hairline)] rounded-[8px] bg-surface whitespace-nowrap">
-              LOKESH MENDAKE // DEV.MATRIX
+              LOKESH MENDAKE
             </span>
           </div>
           <div className="min-w-0">
@@ -106,33 +111,33 @@ export default function AboutView({ locale }: { locale: Locale }) {
               <dl className="m-0">
                 <div className={ID_ROW}>
                   <dt className={ID_DT}>{fr ? 'Spécialités' : 'Focus'}</dt>
-                  <dd className={ID_DD}>{fr ? 'Apps web · API REST · DevOps' : 'Web Apps · REST APIs · DevOps'}</dd>
+                  <dd className={ID_DD}>{fr ? 'Apps web · IA · API REST · DevOps' : 'Web Apps · AI · REST APIs · DevOps'}</dd>
                 </div>
                 <div className={ID_ROW}>
                   <dt className={ID_DT}>Stack</dt>
-                  <dd className={ID_DD}>Next.js · Express · FastAPI · Docker</dd>
+                  <dd className={ID_DD}>Python · Next.js · REST APIs · Node.js · Agentic AI · Gen AI</dd>
                 </div>
                 <div className={ID_ROW}>
                   <dt className={ID_DT}>{fr ? 'Infrastructure' : 'Infra'}</dt>
-                  <dd className={ID_DD}>Linux VPS · Traefik · Caddy · R2</dd>
-                </div>
-                <div className={ID_ROW}>
-                  <dt className={ID_DT}>{fr ? 'Distinction' : 'Recognition'}</dt>
-                  <dd className={ID_DD}>
-                    {fr ? 'Best Solution · Hackathon Kopargaon 2026' : 'Best Solution · Kopargaon Hackathon ’26'}
-                  </dd>
+                  <dd className={ID_DD}>AWS · Docker · Terraform · CI/CD</dd>
                 </div>
                 <div className={ID_ROW}>
                   <dt className={ID_DT}>{fr ? 'Liens' : 'Channels'}</dt>
                   <dd className={ID_DD}>
-                    <a href="https://github.com/lokeshnix" target="_blank" rel="noopener noreferrer" className={INLINE_LINK}>
-                      GitHub ↗
+                    <a href="https://github.com/Mendkelokesh12" target="_blank" rel="noopener noreferrer" className={INLINE_LINK}>
+                      {fr ? 'GitHub (Personnel) ↗' : 'GitHub (Personal) ↗'}
+                    </a>
+                    <span className={LINK_SEP} aria-hidden="true">
+                      ·
+                    </span>
+                    <a href="https://github.com/lokeshmoss" target="_blank" rel="noopener noreferrer" className={INLINE_LINK}>
+                      {fr ? 'GitHub (Pro) ↗' : 'GitHub (Pro) ↗'}
                     </a>
                     <span className={LINK_SEP} aria-hidden="true">
                       ·
                     </span>
                     <a
-                      href="https://www.linkedin.com/in/abhay-jadhav-56a623309"
+                      href="https://www.linkedin.com/in/lokesh-mendake-1020a226b/"
                       target="_blank"
                       rel="noopener noreferrer"
                       className={INLINE_LINK}
@@ -163,8 +168,8 @@ export default function AboutView({ locale }: { locale: Locale }) {
           </div>
           <div className={CELL}>
             <span className={LABEL}>{fr ? 'Coordonnées' : 'Coordinates'}</span>
-            <span className={VALUE}>Pune, IN</span>
-            <span className={CELL_MONO}>18.52° N, 73.86° E</span>
+            <span className={VALUE}>Nagpur, IN</span>
+            <span className={CELL_MONO}>21.15° N, 79.09° E</span>
           </div>
           <div className={`${CELL} ${s.commit}`} aria-live="polite" aria-busy={!gh && !ghFailed}>
             <span className={LABEL}>{fr ? 'Dernier commit GitHub' : 'Latest GitHub commit'}</span>
@@ -176,9 +181,9 @@ export default function AboutView({ locale }: { locale: Locale }) {
                 </span>
               </a>
             ) : ghFailed ? (
-              <a className={GH} href="https://github.com/lokeshnix" target="_blank" rel="noopener noreferrer">
+              <a className={GH} href="https://github.com/Mendkelokesh12" target="_blank" rel="noopener noreferrer">
                 <span className={`${VALUE} ${CLIP}`}>{fr ? 'GitHub indisponible' : 'GitHub is unavailable'}</span>
-                <span className={`${CELL_MONO} ${CLIP}`}>github.com/lokeshnix</span>
+                <span className={`${CELL_MONO} ${CLIP}`}>github.com/Mendkelokesh12</span>
               </a>
             ) : (
               <span className={GH} aria-hidden="true">
@@ -194,8 +199,8 @@ export default function AboutView({ locale }: { locale: Locale }) {
           <div>
             <p className="max-w-[66ch] m-0 text-[17px] leading-[1.7]">
               {fr
-                ? 'Je suis développeur Full-Stack et étudiant en B.E. Computer Engineering (SPPU) basé à Pune, Maharashtra, Inde. Je conçois et déploie des applications web, des API REST et des workflows IA avec React, Next.js, Node.js, Express, Python, FastAPI, MongoDB, PostgreSQL et Docker.'
-                : 'I’m a Full-Stack Developer and B.E. Computer Engineering student (SPPU) based in Pune, Maharashtra, India. I build and deploy web applications, REST APIs, and AI workflows using React, Next.js, Node.js, Express, Python, FastAPI, MongoDB, PostgreSQL, and Docker.'}
+                ? 'Je suis développeur Full-Stack et diplômé B.Tech en Artificial Intelligence & Data Science basé à Nagpur, Maharashtra, Inde. Je conçois et déploie des applications web, des API REST et des workflows IA avec React, Next.js, Node.js, Express, Python, FastAPI, MongoDB, PostgreSQL et Docker.'
+                : 'I’m a Full-Stack Developer and B.Tech graduate in Artificial Intelligence & Data Science based in Nagpur, Maharashtra, India. I build and deploy web applications, REST APIs, and AI workflows using React, Next.js, Node.js, Express, Python, FastAPI, MongoDB, PostgreSQL, and Docker.'}
             </p>
           </div>
         </section>
@@ -205,27 +210,21 @@ export default function AboutView({ locale }: { locale: Locale }) {
           <div>
             <ul className="m-0 p-0 list-none">
               <li>
-                <Link href={fr ? '/fr/work/ssnlc' : '/work/ssnlc'} className={SHIP_ITEM}>
-                  <span className={SHIP_NAME}>SSNLC.IN</span>
-                  <span className={SHIP_STACK}>Next.js · Express</span>
+                <Link href={fr ? '/fr/work/mossmed-ai' : '/work/mossmed-ai'} className={SHIP_ITEM}>
+                  <span className={SHIP_NAME}>MOSSMED-AI.COM</span>
+                  <span className={SHIP_STACK}>Next.js 16 · NestJS · AWS Fargate</span>
                 </Link>
               </li>
               <li>
-                <Link href={fr ? '/fr/work/interviewiq' : '/work/interviewiq'} className={SHIP_ITEM}>
-                  <span className={SHIP_NAME}>InterviewIQ.AI</span>
-                  <span className={SHIP_STACK}>React · Gemini &amp; Groq</span>
+                <Link href={fr ? '/fr/work/moss-ai-mapper' : '/work/moss-ai-mapper'} className={SHIP_ITEM}>
+                  <span className={SHIP_NAME}>MOSS-AI-MAPPER.COM</span>
+                  <span className={SHIP_STACK}>React · NestJS · LangGraph</span>
                 </Link>
               </li>
               <li>
-                <Link href={fr ? '/fr/work/kisanpool' : '/work/kisanpool'} className={SHIP_ITEM}>
-                  <span className={SHIP_NAME}>KisanPool</span>
-                  <span className={SHIP_STACK}>Expo · Socket.io · Hackathon ’26</span>
-                </Link>
-              </li>
-              <li>
-                <Link href={fr ? '/fr/work/vps-infra' : '/work/vps-infra'} className={SHIP_ITEM}>
-                  <span className={SHIP_NAME}>VPS &amp; CI/CD</span>
-                  <span className={SHIP_STACK}>Docker · Traefik · TLS</span>
+                <Link href={fr ? '/fr/work/dermatological-ai' : '/work/dermatological-ai'} className={SHIP_ITEM}>
+                  <span className={SHIP_NAME}>Dermatological-Detection-AI</span>
+                  <span className={SHIP_STACK}>Python · Flask · TensorFlow VGG19</span>
                 </Link>
               </li>
             </ul>
@@ -247,24 +246,24 @@ export default function AboutView({ locale }: { locale: Locale }) {
                     </strong>
                     <p className={TL_DESC}>
                       {fr
-                        ? 'Conception et mise en production de SSNLC.IN (Next.js, Express.js, MongoDB Atlas), d’une plateforme média Cloud Firestore et Cloudflare R2, et de services Linux VPS sous Docker et Traefik.'
-                        : 'Built and deployed client web apps including SSNLC.IN (Next.js, Express.js, MongoDB Atlas), a Cloud Firestore and Cloudflare R2 media platform, and containerized Linux VPS setups with Docker and Traefik.'}
+                        ? 'Conception et mise en production de HealthBook AI / MOSSMED-AI.COM (Next.js 16, NestJS, PostgreSQL RDS, AWS Fargate, Terraform), d’une plateforme média Cloud Firestore et Cloudflare R2, et de services Windows VPS sous Docker et Traefik.'
+                        : 'Built and deployed production platforms including HealthBook AI / MOSSMED-AI.COM (Next.js 16, NestJS, PostgreSQL RDS, AWS Fargate, Terraform), a Cloud Firestore and Cloudflare R2 media platform, and containerized Windows VPS setups with Docker and Traefik.'}
                     </p>
                   </div>
-                  <div className={TL_RIGHT}>2024 – {fr ? 'Présent' : 'Present'}</div>
+                  <div className={TL_RIGHT}>2026 – {fr ? 'Présent' : 'Present'}</div>
                 </div>
 
                 <div className={TL_ROW}>
                   <div>
                     <strong className={TL_STRONG}>
                       {fr
-                        ? 'Smart Kopargaon Hackathon : Lauréat, Best Solution (Transportation & Mobility)'
-                        : 'Smart Kopargaon Hackathon: Winner, Best Solution (Transportation & Mobility)'}
+                        ? 'Dermatological-Detection-AI : Prototype de classification d’images cutanées'
+                        : 'Dermatological-Detection-AI: Skin-Condition Image Classifier Prototype'}
                     </strong>
                     <p className={TL_DESC}>
                       {fr
-                        ? 'Conception de KisanPool, une application de transport partagé de produits agricoles (Expo, Express, Socket.io, MongoDB) qui associe les agriculteurs à des véhicules vérifiés.'
-                        : 'Built KisanPool, a shared produce transport app (Expo, Express, Socket.io, MongoDB) that matches farmers with verified vehicles.'}
+                        ? 'Prototype éducatif Python, Flask et TensorFlow/Keras (VGG19 pré-entraîné sur ImageNet) classifiant des images cutanées 256×256 en 9 catégories.'
+                        : 'Educational Python, Flask, and TensorFlow/Keras prototype (frozen ImageNet VGG19 + 9-class softmax) classifying 256×256 skin images.'}
                     </p>
                   </div>
                   <div className={TL_RIGHT}>2026</div>
@@ -279,18 +278,12 @@ export default function AboutView({ locale }: { locale: Locale }) {
               <div>
                 <div className={TL_ROW}>
                   <div>
-                    <strong className={TL_STRONG}>B.E. Computer Engineering</strong>
-                    <p className={TL_DESC}>Savitribai Phule Pune University (SPPU), Pune</p>
+                    <strong className={TL_STRONG}>B.Tech — Artificial Intelligence &amp; Data Science</strong>
+                    <p className={TL_DESC}>
+                      {fr ? 'Nagpur, Maharashtra, Inde' : 'Nagpur, Maharashtra, India'}
+                    </p>
                   </div>
-                  <div className={TL_RIGHT}>{fr ? 'En cours' : 'Pursuing'}</div>
-                </div>
-
-                <div className={TL_ROW}>
-                  <div>
-                    <strong className={TL_STRONG}>Diploma in Computer Engineering</strong>
-                    <p className={TL_DESC}>Maharashtra State Board of Technical Education (MSBTE)</p>
-                  </div>
-                  <div className={TL_RIGHT}>83.20%</div>
+                  <div className={TL_RIGHT}>{fr ? 'Diplômé' : 'Completed'}</div>
                 </div>
               </div>
             </div>
@@ -318,7 +311,7 @@ export default function AboutView({ locale }: { locale: Locale }) {
               <div className={STACK_ROW}>
                 <dt className={ID_DT}>DevOps &amp; Cloud</dt>
                 <dd className={ID_DD}>
-                  Docker, Docker Compose, Linux, GitHub Actions CI/CD, Traefik, Caddy, Cloudflare R2, Vercel
+                  Docker, Docker Compose, Windows, GitHub Actions CI/CD, Traefik, Caddy, Cloudflare R2, Vercel
                 </dd>
               </div>
               <div className={STACK_ROW}>
@@ -342,10 +335,18 @@ export default function AboutView({ locale }: { locale: Locale }) {
                 </dd>
               </div>
               <div className={STACK_ROW}>
-                <dt className={ID_DT}>GitHub</dt>
+                <dt className={ID_DT}>{fr ? 'GitHub (Personnel)' : 'GitHub (Personal)'}</dt>
                 <dd className={ID_DD}>
-                  <a href="https://github.com/lokeshnix" target="_blank" rel="noopener noreferrer" className={INLINE_LINK}>
-                    github.com/lokeshnix
+                  <a href="https://github.com/Mendkelokesh12" target="_blank" rel="noopener noreferrer" className={INLINE_LINK}>
+                    github.com/Mendkelokesh12
+                  </a>
+                </dd>
+              </div>
+              <div className={STACK_ROW}>
+                <dt className={ID_DT}>{fr ? 'GitHub (Professionnel)' : 'GitHub (Professional)'}</dt>
+                <dd className={ID_DD}>
+                  <a href="https://github.com/lokeshmoss" target="_blank" rel="noopener noreferrer" className={INLINE_LINK}>
+                    github.com/lokeshmoss
                   </a>
                 </dd>
               </div>
@@ -353,12 +354,12 @@ export default function AboutView({ locale }: { locale: Locale }) {
                 <dt className={ID_DT}>LinkedIn</dt>
                 <dd className={ID_DD}>
                   <a
-                    href="https://www.linkedin.com/in/abhay-jadhav-56a623309"
+                    href="https://www.linkedin.com/in/lokesh-mendake-1020a226b/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className={INLINE_LINK}
                   >
-                    linkedin.com/in/abhay-jadhav-56a623309
+                    linkedin.com/in/lokesh-mendake-1020a226b
                   </a>
                 </dd>
               </div>
@@ -372,7 +373,7 @@ export default function AboutView({ locale }: { locale: Locale }) {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/pune-map.webp"
-              alt={fr ? 'Carte de Pune, Maharashtra, Inde' : 'Map of Pune, Maharashtra, India'}
+              alt={fr ? 'Carte de Nagpur, Maharashtra, Inde' : 'Map of Nagpur, Maharashtra, India'}
               className="block w-full h-full object-cover"
               width={720}
               height={410}

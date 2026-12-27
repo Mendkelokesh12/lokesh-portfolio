@@ -12,11 +12,9 @@ const PUBLIC_ROUTES = [
   '/about',
   '/services',
   '/work',
-  '/work/ssnlc',
-  '/work/interviewiq',
-  '/work/kisanpool',
-  '/work/photostudio',
-  '/work/vps-infra',
+  '/work/mossmed-ai',
+  '/work/moss-ai-mapper',
+  '/work/dermatological-ai',
   '/writings',
   '/writings/words-about-ai',
   '/writings/portfolio-update',
@@ -25,11 +23,9 @@ const PUBLIC_ROUTES = [
   '/fr/about',
   '/fr/services',
   '/fr/work',
-  '/fr/work/ssnlc',
-  '/fr/work/interviewiq',
-  '/fr/work/kisanpool',
-  '/fr/work/photostudio',
-  '/fr/work/vps-infra',
+  '/fr/work/mossmed-ai',
+  '/fr/work/moss-ai-mapper',
+  '/fr/work/dermatological-ai',
   '/fr/writings',
   '/fr/writings/words-about-ai',
   '/fr/writings/portfolio-update',
@@ -175,11 +171,11 @@ test('built SEO output validates metadata, canonicals, hreflang, sitemap, JSON-L
 
     const person = parsedLd['@graph'].find((node) => node['@type'] === 'Person')
     if (person) {
-      assert.ok(person.sameAs.includes('https://www.linkedin.com/in/abhay-jadhav-56a623309'), `Person sameAs has wrong LinkedIn on ${route}`)
+      assert.ok(person.sameAs.includes('https://www.linkedin.com/in/lokesh-mendake-1020a226b/'), `Person sameAs has wrong LinkedIn on ${route}`)
     }
     assert.equal(/abhayjadhavdev/.test(html), false, `Stale LinkedIn URL found on ${route}`)
-    if (bareRoute === '/work/kisanpool') {
-      assert.equal(/rental|MERN/i.test(html.replace(/<script[\s\S]*?<\/script>/g, '')), false, `KisanPool page still describes a rental/MERN platform on ${route}`)
+    if (bareRoute === '/work/dermatological-ai') {
+      assert.match(html, /VGG19/, `Missing VGG19 reference on ${route}`)
     }
 
     // Verify internal links resolve to valid routes or existing static assets
@@ -204,11 +200,10 @@ test('built SEO output validates metadata, canonicals, hreflang, sitemap, JSON-L
   }
 })
 
-test('llms.txt matches the corrected KisanPool description and LinkedIn URL', () => {
+test('llms.txt matches the Dermatological-Detection-AI description and LinkedIn URL', () => {
   const llms = fs.readFileSync(path.join(appDir, 'public/llms.txt'), 'utf8')
-  assert.match(llms, /KisanPool[^\n]*produce transport/i)
-  assert.equal(/rental/i.test(llms), false, 'llms.txt still calls KisanPool a rental platform')
-  assert.match(llms, /linkedin\.com\/in\/abhay-jadhav-56a623309/)
+  assert.match(llms, /Dermatological-Detection-AI[^\n]*VGG19/i)
+  assert.match(llms, /linkedin\.com\/in\/lokesh-mendake-1020a226b/)
   assert.equal(/abhayjadhavdev/.test(llms), false)
 })
 

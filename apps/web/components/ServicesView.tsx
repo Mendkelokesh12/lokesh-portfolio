@@ -48,9 +48,9 @@ export default function ServicesView({ locale }: { locale: Locale }) {
         description: isFr
           ? 'Interface, API REST, base de données et authentification — conçus pour la production.'
           : 'UI, REST APIs, database, and auth—built for production.',
-        capabilities: ['React', 'Next.js', 'Node.js', 'FastAPI', 'PostgreSQL', 'MongoDB'],
-        workSlug: 'ssnlc',
-        sampleLabel: isFr ? 'Exemple : SSNLC.IN' : 'Example: SSNLC.IN',
+        capabilities: ['React', 'Next.js', 'Node.js', 'Python', 'FastAPI', 'REST APIs', 'PostgreSQL', 'MongoDB', 'AWS'],
+        workSlug: 'mossmed-ai',
+        sampleLabel: isFr ? 'Exemple : MOSSMED-AI.COM' : 'Example: MOSSMED-AI.COM',
       },
       {
         num: '02',
@@ -58,21 +58,19 @@ export default function ServicesView({ locale }: { locale: Locale }) {
         description: isFr
           ? 'Fonctionnalités LLM, analyse de PDF/documents et extraction structurée intégrées à votre application.'
           : 'LLM features, PDF/document parsing, and structured extraction wired into your app.',
-        capabilities: isFr
-          ? ['Gemini', 'Groq', 'Validation côté serveur', 'Pipelines documentaires']
-          : ['Gemini', 'Groq', 'Server-side validation', 'Document pipelines'],
-        workSlug: 'interviewiq',
-        sampleLabel: isFr ? 'Exemple : InterviewIQ.AI' : 'Example: InterviewIQ.AI',
+        capabilities: ['LLM APIs', 'LangGraph', 'LangChain', 'Agentic AI', 'Gen AI', 'RAG pipelines', 'Vector embeddings'],
+        workSlug: 'moss-ai-mapper',
+        sampleLabel: isFr ? 'Exemple : MOSS-AI-MAPPER.COM' : 'Example: MOSS-AI-MAPPER.COM',
       },
       {
         num: '03',
         title: isFr ? 'DevOps & infrastructure' : 'DevOps & Infrastructure',
         description: isFr
-          ? 'Applications conteneurisées sur VPS Linux avec HTTPS automatique et CI/CD.'
-          : 'Containerized apps on Linux VPS with automated HTTPS and CI/CD.',
-        capabilities: ['Docker', 'Linux', 'Traefik', 'Caddy', 'GitHub Actions'],
-        workSlug: 'vps-infra',
-        sampleLabel: isFr ? 'Exemple : VPS Infrastructure' : 'Example: VPS Infrastructure',
+          ? 'Applications conteneurisées sur AWS & VPS avec HTTPS automatique et CI/CD.'
+          : 'Containerized apps on AWS & cloud servers with automated HTTPS and CI/CD.',
+        capabilities: ['AWS', 'Docker', 'Traefik', 'Caddy', 'GitHub Actions'],
+        workSlug: 'mossmed-ai',
+        sampleLabel: isFr ? 'Exemple : MOSSMED-AI.COM (AWS Fargate)' : 'Example: MOSSMED-AI.COM (AWS Fargate)',
       },
     ]
   }, [locale])
@@ -81,36 +79,28 @@ export default function ServicesView({ locale }: { locale: Locale }) {
     const isFr = locale === 'fr'
     const specs = [
       {
-        slug: 'ssnlc',
-        title: 'SSNLC.IN',
-        tags: isFr ? 'Full-Stack · Production' : 'Full-Stack · Production',
+        slug: 'mossmed-ai',
+        title: 'MOSSMED-AI.COM',
+        tags: isFr ? 'Full-Stack · Plateforme · AWS' : 'Full-Stack · Platform · AWS',
         summary: isFr
-          ? 'Portail institutionnel en production pour SSNLC Law College. Next.js, Express.js, MongoDB Atlas.'
-          : 'Live institutional portal for SSNLC Law College. Next.js, Express.js, MongoDB Atlas.',
+          ? 'HealthBook AI (Moss Med AI) : plateforme santé multi-portails en Next.js 16, microservices NestJS, PostgreSQL RDS et AWS Fargate.'
+          : 'HealthBook AI (Moss Med AI): multi-portal healthcare platform with Next.js 16, NestJS microservices, RDS PostgreSQL, and AWS Fargate.',
       },
       {
-        slug: 'interviewiq',
-        title: 'InterviewIQ.AI',
-        tags: isFr ? 'IA · Full-Stack · Docker' : 'AI · Full-Stack · Docker',
+        slug: 'moss-ai-mapper',
+        title: 'MOSS-AI-MAPPER.COM',
+        tags: isFr ? 'Produit IA · Full-Stack · LangGraph' : 'AI Product · Full-Stack · LangGraph',
         summary: isFr
-          ? 'Simulateur d’entretien IA qui analyse les CV PDF et fiches de poste en questions ciblées.'
-          : 'AI mock interviewer that parses resume PDFs and JDs into tailored questions.',
+          ? 'Studio de migration de bases de données IA avec React, NestJS, Python LangGraph, OpenAI, PostgreSQL et AWS S3.'
+          : 'AI-powered database migration studio with React, NestJS, Python LangGraph, OpenAI LLM, PostgreSQL, and AWS S3.',
       },
       {
-        slug: 'kisanpool',
-        title: 'KisanPool',
-        tags: isFr ? 'Prix Hackathon · Mobile' : 'Hackathon Winner · Mobile',
+        slug: 'dermatological-ai',
+        title: 'Dermatological-Detection-AI',
+        tags: isFr ? 'Prototype IA · Flask · VGG19' : 'AI Prototype · Flask · VGG19',
         summary: isFr
-          ? 'Application de transport agricole partagé reliant les agriculteurs aux véhicules vérifiés avec suivi en direct et partage des frais.'
-          : 'Shared produce transport app matching farmers to nearby verified vehicles with live tracking and split fares.',
-      },
-      {
-        slug: 'vps-infra',
-        title: isFr ? 'Infrastructure VPS' : 'VPS Infrastructure',
-        tags: 'DevOps · Docker',
-        summary: isFr
-          ? 'Stack Linux auto-hébergée exécutant des applications conteneurisées derrière Traefik/Caddy avec SSL auto et GitHub Actions.'
-          : 'Self-hosted Linux stack running containerized apps behind Traefik/Caddy with auto-SSL and GitHub Actions.',
+          ? 'Prototype éducatif Python/Flask et TensorFlow/Keras VGG19 classifiant 9 catégories d’images cutanées.'
+          : 'Educational Python/Flask and TensorFlow/Keras VGG19 prototype classifying skin images across 9 categories.',
       },
     ]
     return specs.map((spec) => {
@@ -141,10 +131,13 @@ export default function ServicesView({ locale }: { locale: Locale }) {
   const stackGroups = useMemo(() => {
     const isFr = locale === 'fr'
     return [
-      { label: 'Frontend', items: 'React, Next.js, Vite, TypeScript, Tailwind CSS, React Native' },
-      { label: 'Backend', items: 'Node.js, Express.js, Python, FastAPI, REST APIs' },
-      { label: isFr ? 'Données' : 'Data', items: 'PostgreSQL, MongoDB, Prisma, Supabase, Cloud Firestore, Cloudflare R2' },
-      { label: isFr ? 'Infra & IA' : 'Infra & AI', items: 'Docker, Linux, Traefik, Caddy, GitHub Actions, Gemini, Groq' },
+      { label: 'Frontend', items: 'React, Next.js, TypeScript, JavaScript, Vite, Tailwind CSS, React Native' },
+      { label: 'Backend', items: 'Node.js, NestJS, Express.js, Python, FastAPI, Flask, REST APIs' },
+      { label: isFr ? 'Données' : 'Data', items: 'PostgreSQL, MySQL, Redis, DynamoDB, MongoDB, Prisma, AWS S3, Supabase, Cloud Firestore, Cloudflare R2' },
+      {
+        label: isFr ? 'Infra & IA' : 'Infra & AI',
+        items: 'AWS, Docker, Terraform, CI/CD, Jenkins, Git, GitHub Actions, Traefik, Caddy, LLM APIs, LangGraph, LangChain, Agentic AI, Gen AI, RAG pipelines, Vector embeddings, Semantic search',
+      },
     ]
   }, [locale])
 
@@ -203,8 +196,8 @@ export default function ServicesView({ locale }: { locale: Locale }) {
                 </h1>
                 <p className="relative m-0 mt-[20px] max-w-[52ch] text-[18px]">
                   {isFr
-                    ? 'Un seul ingénieur pour votre application web, vos fonctionnalités IA et votre serveur Linux.'
-                    : 'One engineer for your web app, AI features, and Linux server.'}
+                    ? 'Un seul ingénieur pour votre application web, vos fonctionnalités IA et votre serveur Windows.'
+                    : 'One engineer for your web app, AI features, and Windows server.'}
                 </p>
                 <div className="relative mt-[28px] flex flex-wrap gap-[12px]">
                   <Link

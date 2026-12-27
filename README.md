@@ -1,6 +1,6 @@
 # Lokesh Mendake — Portfolio
 
-Personal portfolio and engineering showcase for **Lokesh Mendake** (Full-Stack Developer, Pune, India).
+Personal portfolio and engineering showcase for **Lokesh Mendake** (Full-Stack Developer, Nagpur, India).
 
 It is a monorepo with a **Next.js** frontend, a **NestJS** API, and a shared package for content and logic used by both.
 

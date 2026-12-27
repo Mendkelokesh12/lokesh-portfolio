@@ -12,7 +12,7 @@ export const RADIO_MIN_MHZ = 88
 export const RADIO_MAX_MHZ = 108
 
 export const RADIO_STATIONS = [
-  { mhz: 89.6, name: 'LO-FI DRIFT', note: 'Pune Late Night' },
+  { mhz: 89.6, name: 'LO-FI DRIFT', note: 'Nagpur Late Night' },
   { mhz: 92.4, name: 'PHOSPHOR FM', note: 'Ambient Carrier' },
   { mhz: 96.8, name: 'STATIC WAVE', note: 'Deep Space Telemetry' },
   { mhz: 101.2, name: 'MONO PULSE', note: 'Synth Sub-Harmonic' },

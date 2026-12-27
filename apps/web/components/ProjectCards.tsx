@@ -102,43 +102,47 @@ export default function ProjectCards({
       data-reveal-stagger
       className={`${styles.grid} ${displayFilter !== 'all' ? `${styles.isFiltered} is-filtered` : ''}`}
     >
-      {projects.map((p, i) => (
-        <article
-          key={p.slug}
-          style={matches(p.slug) ? undefined : { display: 'none' }}
-          className={`pc glass ${styles.card} ${i < 2 ? `${styles.isFeatured} is-featured` : ''}`}
-          data-flip-id={p.slug}
-          onPointerMove={tilt}
-          onPointerLeave={untilt}
-        >
-          <div className={styles.body}>
-            <p className="mono m-0 mb-[12px]">
-              {p.year} · {p.tags}
-            </p>
-            <Heading className={styles.title}>
-              <Link href={`${base}/work/${p.slug}`} className={styles.link}>
-                {p.name}
-              </Link>
-            </Heading>
-            <p className="mt-[12px] mb-[16px] mx-0 text-[14px] leading-[1.6]">{p.summary}</p>
-            <TechStackBadges stack={p.techStack} compact />
-            {(p.liveUrl || p.repoUrl) && (
-              <div className="relative z-[1] w-fit mt-[16px]">
-                <ProjectActionLinks
-                  liveUrl={p.liveUrl}
-                  repoUrl={p.repoUrl}
-                  projectName={p.name}
-                  locale={locale}
-                  variant="pill"
-                />
-              </div>
-            )}
-          </div>
-          <div className={styles.media}>
-            <ProjectPreview slug={p.slug} />
-          </div>
-        </article>
-      ))}
+      {projects.map((p, i) => {
+        const cardTitle = p.name.replace(/^[a-z0-9.-]+\.com\s*:\s*/i, '')
+        const isCentered = displayFilter === 'all' && projects.length % 2 === 1 && i === projects.length - 1
+        return (
+          <article
+            key={p.slug}
+            style={matches(p.slug) ? undefined : { display: 'none' }}
+            className={`pc glass ${styles.card} ${isCentered ? styles.isCentered : ''}`}
+            data-flip-id={p.slug}
+            onPointerMove={tilt}
+            onPointerLeave={untilt}
+          >
+            <div className={styles.body}>
+              <p className="mono m-0 mb-[12px]">
+                {p.year} · {p.tags}
+              </p>
+              <Heading className={styles.title}>
+                <Link href={`${base}/work/${p.slug}`} className={styles.link}>
+                  {cardTitle}
+                </Link>
+              </Heading>
+              <p className="mt-[12px] mb-[16px] mx-0 text-[14px] leading-[1.6]">{p.summary}</p>
+              <TechStackBadges stack={p.techStack} compact />
+              {(p.liveUrl || p.repoUrl) && (
+                <div className="relative z-[1] w-fit mt-[16px]">
+                  <ProjectActionLinks
+                    liveUrl={p.liveUrl}
+                    repoUrl={p.repoUrl}
+                    projectName={cardTitle}
+                    locale={locale}
+                    variant="pill"
+                  />
+                </div>
+              )}
+            </div>
+            <div className={styles.media}>
+              <ProjectPreview slug={p.slug} />
+            </div>
+          </article>
+        )
+      })}
     </div>
   )
 }

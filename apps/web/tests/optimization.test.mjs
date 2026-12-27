@@ -45,11 +45,10 @@ test('built output preloads hero fonts, externalizes SVG artwork and never ships
 
   assert.equal(html.includes('src="data:image/svg+xml'), false, 'Expected no inline SVG data URI img elements in HTML')
 
-  const artworkMatches = [...html.matchAll(/\/artwork\/[a-z0-9-]+\.svg/g)].map((m) => m[0])
-  assert.ok(artworkMatches.length >= 40, `Expected >= 40 artwork references, found ${artworkMatches.length}`)
-  for (const relUrl of new Set(artworkMatches)) {
-    const bodyPath = path.join(nextAppDir, `${relUrl.replace(/^\//, '')}.body`)
-    assert.ok(fs.existsSync(bodyPath), `Missing prerendered SVG ${relUrl}`)
+  const artworkDir = path.join(nextAppDir, 'artwork')
+  const artworkBodies = walk(artworkDir).filter((file) => file.endsWith('.svg.body'))
+  assert.ok(artworkBodies.length >= 40, `Expected >= 40 prerendered SVG artworks, found ${artworkBodies.length}`)
+  for (const bodyPath of artworkBodies) {
     assert.match(fs.readFileSync(bodyPath, 'utf8'), /^<svg\s/)
   }
 

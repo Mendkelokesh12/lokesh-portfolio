@@ -25,8 +25,8 @@ export default function WorkListView({ locale }: { locale: Locale }) {
           </h1>
           <p className="lede">
             {locale === 'fr'
-              ? 'Applications web full-stack, intégrations IA et infrastructures Linux VPS conteneurisées conçues par Lokesh Mendake.'
-              : 'Production full-stack web applications, AI integrations, and containerized Linux VPS infrastructure engineered by Lokesh Mendake.'}
+              ? 'Applications web full-stack, intégrations IA et infrastructures Windows VPS conteneurisées conçues par Lokesh Mendake.'
+              : 'Production full-stack web applications, AI integrations, and containerized Windows VPS infrastructure engineered by Lokesh Mendake.'}
           </p>
           <div
             className="flex flex-wrap gap-[8px] mt-[28px]"

@@ -16,6 +16,7 @@ import LunarIntro from '@/components/LunarIntro'
 import ProjectActionLinks from '@/components/ProjectActionLinks'
 import ProjectCards from '@/components/ProjectCards'
 import ShowcaseTiles from '@/components/ShowcaseTiles'
+import SkillsSection from '@/components/SkillsSection'
 import SiteDock from '@/components/SiteDock'
 import SiteFooter from '@/components/SiteFooter'
 import SiteHeader from '@/components/SiteHeader'
@@ -640,41 +641,14 @@ export default function HomeView({ locale }: { locale: Locale }) {
           <WritingsIndex locale={locale} heading="h3" />
         </section>
 
-        <section className={SECTION} inert={modalOpen || undefined} aria-labelledby="nh-art">
-          <div className={HEAD}>
-            <h2 id="nh-art" className={HEAD_H2}>
-              {locale === 'fr' ? 'Visuels' : 'Artwork'}
+        <section id="skills" className={SECTION} inert={modalOpen || undefined} aria-labelledby="nh-skills">
+          <div className={HEAD} data-reveal>
+            <h2 id="nh-skills" className={HEAD_H2}>
+              {locale === 'fr' ? 'Compétences' : 'Skills'}{' '}
+              <span className="mono">05 {locale === 'fr' ? 'CATÉGORIES' : 'CATEGORIES'}</span>
             </h2>
           </div>
-          <ul className={s.gallery} data-reveal>
-            {gallery.map((cell) => {
-              const dims = parseArtworkDims(cell.ratio)
-              return (
-                <li key={cell.id} className={`nh-mosaic-cell ${s.cell}`}>
-                  <button
-                    type="button"
-                    className={`image-card ${s.card}`}
-                    aria-label={
-                      cell.workSlug
-                        ? cell.labelName
-                        : `${locale === 'fr' ? 'Agrandir' : 'Focus'}: ${cell.labelName}`
-                    }
-                    onClick={() => (cell.workSlug ? openWork(cell.workSlug) : openFocus(cell))}
-                  >
-                    <img
-                      src={getArtworkPath(cell.artwork!, cell.ratio)}
-                      alt={cell.labelName}
-                      width={dims.w}
-                      height={dims.h}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                    <span className={s.caption}>{cell.labelName}</span>
-                  </button>
-                </li>
-              )
-            })}
-          </ul>
+          <SkillsSection locale={locale} />
         </section>
 
         <div className="contents" inert={modalOpen || undefined}>

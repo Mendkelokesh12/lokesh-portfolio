@@ -7,7 +7,7 @@ import {
   toAbsoluteUrl,
 } from '@portfolio/shared'
 
-const OG_ALT = 'Lokesh Mendake — Full-Stack Developer & Computer Engineering Student'
+const OG_ALT = 'Lokesh Mendake — Full-Stack Developer & B.Tech (AI & Data Science)'
 
 /** Next.js Metadata equivalent of the Nuxt `buildSeoHead()` output. */
 export function buildMetadata(input: SeoHeadInput): Metadata {

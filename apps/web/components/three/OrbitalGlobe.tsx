@@ -49,8 +49,8 @@ export default function OrbitalGlobe() {
         new THREE.MeshBasicMaterial({ color: '#0b0b0b', transparent: true, opacity: 0.88 }),
       ))
 
-      // Pune marker.
-      globe.add(points(toXyz(18.52, 73.86, R * 1.01), '#fafafa', 0.09, 1))
+      // Nagpur marker.
+      globe.add(points(toXyz(21.15, 79.09, R * 1.01), '#fafafa', 0.09, 1))
 
       const ring: number[] = []
       for (let i = 0; i <= 160; i++) {
@@ -66,7 +66,7 @@ export default function OrbitalGlobe() {
       orbit.rotation.set(0.28, 0, -0.14)
       world.add(orbit)
 
-      const start = (-73.86 * Math.PI) / 180 // Pune faces the camera first.
+      const start = (-79.09 * Math.PI) / 180 // Nagpur faces the camera first.
       return {
         frame: ({ time, pointer }) => {
           globe.rotation.y = start + time * 0.05

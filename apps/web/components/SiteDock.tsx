@@ -663,6 +663,35 @@ export default function SiteDock({ locale, activeTab, intro = false }: SiteDockP
 
                   <li>
                     <a
+                      href={meta.githubProUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={styles['sd-link']}
+                      onClick={() => setContactOpen(false)}
+                    >
+                      <span className={styles['sd-link-label']}>{meta.githubProLabel}</span>
+                      <span className={styles['sd-link-value']}>{meta.githubProValue}</span>
+                      <svg
+                        className={styles['sd-link-icon']}
+                        width="13"
+                        height="13"
+                        viewBox="0 0 13 13"
+                        fill="none"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M3.5 9.5L9.5 3.5M9.5 3.5H4.5M9.5 3.5V8.5"
+                          stroke="currentColor"
+                          strokeWidth="1.25"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </a>
+                  </li>
+
+                  <li>
+                    <a
                       href={meta.linkedinUrl}
                       target="_blank"
                       rel="noopener noreferrer"

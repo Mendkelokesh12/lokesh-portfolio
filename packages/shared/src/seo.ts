@@ -5,15 +5,14 @@ export const SITE_NAME = 'Lokesh Mendake'
 export const OG_IMAGE_URL = `${SITE_URL}/og-image.png`
 export const PERSON_ID = `${SITE_URL}/#person`
 export const WEBSITE_ID = `${SITE_URL}/#website`
-export const GITHUB_URL = 'https://github.com/lokeshnix'
-export const LINKEDIN_URL = 'https://www.linkedin.com/in/abhay-jadhav-56a623309'
+export const GITHUB_URL = 'https://github.com/Mendkelokesh12'
+export const GITHUB_PRO_URL = 'https://github.com/lokeshmoss'
+export const LINKEDIN_URL = 'https://www.linkedin.com/in/lokesh-mendake-1020a226b/'
 
 export const PROJECT_SLUGS = [
-  'ssnlc',
-  'interviewiq',
-  'kisanpool',
-  'photostudio',
-  'vps-infra',
+  'mossmed-ai',
+  'moss-ai-mapper',
+  'dermatological-ai',
 ] as const
 
 export const WRITING_SLUGS = [
@@ -43,22 +42,14 @@ export function buildPersonSchema(locale: Locale = 'en') {
     jobTitle: locale === 'fr' ? 'Développeur Full-Stack' : 'Full-Stack Developer',
     description:
       locale === 'fr'
-        ? 'Développeur Full-Stack et étudiant en B.E. Computer Engineering à Pune, Maharashtra, Inde, spécialisé en React, Next.js, Node.js, Python FastAPI, intégrations IA et infrastructure Docker.'
-        : 'Full-Stack Developer and B.E. Computer Engineering student in Pune, Maharashtra, India, building web applications, REST APIs, AI integrations, and Docker-based Linux VPS infrastructure.',
+        ? 'Développeur Full-Stack et diplômé B.Tech en Artificial Intelligence & Data Science à Nagpur, Maharashtra, Inde, spécialisé en React, Next.js, Node.js, Python FastAPI, intégrations IA et infrastructure Docker.'
+        : 'Full-Stack Developer and B.Tech graduate in Artificial Intelligence & Data Science in Nagpur, Maharashtra, India, building web applications, REST APIs, AI integrations, and Docker-based cloud infrastructure.',
     email: 'mailto:lokeshmendke2003@gmail.com',
     address: {
       '@type': 'PostalAddress',
-      addressLocality: 'Pune',
+      addressLocality: 'Nagpur',
       addressRegion: 'Maharashtra',
       addressCountry: 'IN',
-    },
-    affiliation: {
-      '@type': 'EducationalOrganization',
-      name: 'Savitribai Phule Pune University (SPPU)',
-    },
-    alumniOf: {
-      '@type': 'EducationalOrganization',
-      name: 'Maharashtra State Board of Technical Education (MSBTE)',
     },
     knowsAbout: [
       'Full-Stack Web Development',
@@ -73,10 +64,10 @@ export function buildPersonSchema(locale: Locale = 'en') {
       'MongoDB',
       'Docker',
       'Traefik',
-      'Linux VPS',
+      'Windows VPS',
       'AI Integration',
     ],
-    sameAs: [GITHUB_URL, LINKEDIN_URL],
+    sameAs: [GITHUB_URL, GITHUB_PRO_URL, LINKEDIN_URL],
   }
 }
 
@@ -90,7 +81,7 @@ export function buildWebsiteSchema(locale: Locale = 'en') {
     description:
       locale === 'fr'
         ? 'Portfolio de Lokesh Mendake, développeur Full-Stack dans le Maharashtra, en Inde.'
-        : 'Portfolio of Lokesh Mendake, a Full-Stack Developer from Maharashtra, India, showcasing web applications, AI integrations, and Linux VPS infrastructure.',
+        : 'Portfolio of Lokesh Mendake, a Full-Stack Developer from Maharashtra, India, showcasing web applications, AI integrations, and Windows VPS infrastructure.',
     author: { '@id': PERSON_ID },
   }
 }
@@ -120,8 +111,8 @@ export function buildProfessionalServiceSchema(locale: Locale = 'en') {
     image: OG_IMAGE_URL,
     description:
       locale === 'fr'
-        ? 'Développement web full-stack (React, Next.js, Node.js, FastAPI), intégrations IA (Gemini, Groq) et déploiement Docker sur VPS Linux.'
-        : 'Full-stack web application development (React, Next.js, Node.js, Python FastAPI), practical AI integrations, and containerized Linux VPS deployment.',
+        ? 'Développement web full-stack (React, Next.js, Node.js, FastAPI), intégrations IA (Gemini, Groq) et déploiement Docker sur VPS Windows.'
+        : 'Full-stack web application development (React, Next.js, Node.js, Python FastAPI), practical AI integrations, and containerized Windows VPS deployment.',
     provider: { '@id': PERSON_ID },
     areaServed: {
       '@type': 'Country',
@@ -129,7 +120,7 @@ export function buildProfessionalServiceSchema(locale: Locale = 'en') {
     },
     address: {
       '@type': 'PostalAddress',
-      addressLocality: 'Pune',
+      addressLocality: 'Nagpur',
       addressRegion: 'Maharashtra',
       addressCountry: 'IN',
     },
@@ -137,7 +128,7 @@ export function buildProfessionalServiceSchema(locale: Locale = 'en') {
       'Full-Stack Web Development',
       'REST API Engineering',
       'AI Integration & Automation',
-      'Docker & Linux VPS Deployment',
+      'Docker & Windows VPS Deployment',
     ],
   }
 }
@@ -324,7 +315,7 @@ export function buildSeoHead(input: SeoHeadInput) {
     { property: 'og:image:type', content: 'image/png' },
     {
       property: 'og:image:alt',
-      content: 'Lokesh Mendake — Full-Stack Developer & Computer Engineering Student',
+      content: 'Lokesh Mendake — Full-Stack Developer & B.Tech (AI & Data Science)',
     },
     { name: 'twitter:card', content: 'summary_large_image' },
     { name: 'twitter:title', content: input.title },
@@ -332,7 +323,7 @@ export function buildSeoHead(input: SeoHeadInput) {
     { name: 'twitter:image', content: OG_IMAGE_URL },
     {
       name: 'twitter:image:alt',
-      content: 'Lokesh Mendake — Full-Stack Developer & Computer Engineering Student',
+      content: 'Lokesh Mendake — Full-Stack Developer & B.Tech (AI & Data Science)',
     },
   ]
 

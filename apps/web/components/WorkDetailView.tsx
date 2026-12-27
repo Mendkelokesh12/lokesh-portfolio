@@ -3,33 +3,27 @@
 import Link from 'next/link'
 import { type ComponentType, useMemo, useRef } from 'react'
 import { CASE_STUDIES, getLocalizedProject, type Locale } from '@portfolio/shared'
-import ClientOnly from '@/components/ClientOnly'
 import ProjectActionLinks from '@/components/ProjectActionLinks'
 import SiteDock from '@/components/SiteDock'
 import SiteFooter from '@/components/SiteFooter'
 import SiteHeader from '@/components/SiteHeader'
 import TechStackBadges from '@/components/TechStackBadges'
-import InterviewPreview from '@/components/case/InterviewPreview'
-import KisanPreview from '@/components/case/KisanPreview'
-import PhotoPreview from '@/components/case/PhotoPreview'
-import SsnlcPreview from '@/components/case/SsnlcPreview'
-import VpsArchitecture3D from '@/components/three/cases/VpsArchitecture3D'
+import MossMapperPreview from '@/components/case/MossMapperPreview'
+import DermAiPreview from '@/components/case/DermAiPreview'
+import MossMedPreview from '@/components/case/MossMedPreview'
 import { useScrollReveal } from '@/hooks/useScrollReveal'
 import styles from './WorkDetailView.module.css'
 
 const PREVIEWS: Record<string, ComponentType<{ locale: Locale }>> = {
-  ssnlc: SsnlcPreview,
-  interviewiq: InterviewPreview,
-  kisanpool: KisanPreview,
-  photostudio: PhotoPreview,
+  'mossmed-ai': MossMedPreview,
+  'moss-ai-mapper': MossMapperPreview,
+  'dermatological-ai': DermAiPreview,
 }
 
 const KIND: Record<string, [string, string]> = {
-  ssnlc: ['CLIENT', 'CLIENT'],
-  interviewiq: ['AI INTEGRATION', 'INTÉGRATION IA'],
-  kisanpool: ['HACKATHON WINNER', 'LAURÉAT HACKATHON'],
-  photostudio: ['CLIENT', 'CLIENT'],
-  'vps-infra': ['DEVOPS', 'DEVOPS'],
+  'mossmed-ai': ['PLATFORM', 'PLATEFORME'],
+  'moss-ai-mapper': ['PRODUCT', 'PRODUIT'],
+  'dermatological-ai': ['AI PROTOTYPE', 'PROTOTYPE IA'],
 }
 
 const host = (url: string) => url.replace(/^https?:\/\//, '').replace(/\/$/, '')
@@ -59,14 +53,14 @@ export default function WorkDetailView({ locale, slug }: { locale: Locale; slug:
   )
 
   const Preview = PREVIEWS[study.slug]
-  const isVps = study.slug === 'vps-infra'
-  const isInterview = study.slug === 'interviewiq'
-  const isKisan = study.slug === 'kisanpool'
+  const isVps = false
+  const isInterview = false
+  const isKisan = false
 
   const number = Object.keys(CASE_STUDIES).indexOf(study.slug) + 1
   const eyebrow = `${fr ? 'ÉTUDE DE CAS' : 'CASE STUDY'} · ${String(number).padStart(2, '0')} · ${KIND[study.slug]?.[fr ? 1 : 0] ?? ''}`
 
-  // "SSNLC.IN: SSNLC Law College" renders as a short headline plus a chip.
+  // "MOSSMED-AI.COM: HealthBook AI (Moss Med AI)" renders as a short headline plus a chip.
   const nameParts = study.name.split(/\s*:\s+/)
   const title = nameParts[0]
   const alias = nameParts[1]
@@ -166,20 +160,6 @@ export default function WorkDetailView({ locale, slug }: { locale: Locale; slug:
                 </Link>
               </div>
             </header>
-
-            {isVps && (
-              <div
-                className={cx(
-                  styles.enter,
-                  'overflow-hidden border border-solid border-accent rounded-[16px] bg-[#0e0e0e] shadow-(--glow-shadow) [--cs-delay:200ms]',
-                  'h-[420px] max-[860px]:h-[300px]',
-                )}
-              >
-                <ClientOnly>
-                  <VpsArchitecture3D locale={locale} />
-                </ClientOnly>
-              </div>
-            )}
           </div>
 
           {Preview && (

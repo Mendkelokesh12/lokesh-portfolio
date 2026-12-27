@@ -1,7 +1,7 @@
 // Pure GitHub helpers shared by the NestJS API (apps/api/src/github) and the web
 // client (AboutView "gh status" line, ShowcaseTiles contribution graph).
 
-export const GH_USER = 'lokeshnix'
+export const GH_USER = 'Mendkelokesh12'
 
 export interface GhStatus {
   repo: string

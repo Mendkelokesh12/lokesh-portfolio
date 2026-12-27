@@ -21,11 +21,11 @@ export function getWritings(locale: Locale): Record<string, WritingArticle> {
       intro: isFr
         ? [
             'Intégrer Gemini ou Groq dans une application web demande plus qu’un simple appel API. En production, la fiabilité dépend de l’architecture backend qui entoure le modèle.',
-            'Avec InterviewIQ.AI, l’objectif était de transformer un CV en PDF et une fiche de poste en questions techniques pertinentes, sans lenteur ni erreurs de format.',
+            'Avec MOSS-AI-MAPPER.COM, l’objectif était d’automatiser le mapping sémantique de schémas legacy et la détection de clés étrangères implicites via Python, LangGraph et l’API OpenAI, sans erreurs de format.',
           ]
         : [
-            'Integrating LLMs like Google Gemini and Groq takes more than an API call. In production, reliability depends on the backend engineering around the model.',
-            'With InterviewIQ.AI, the main problem was turning a candidate’s resume PDF and a job description into relevant technical questions without slow responses or malformed outputs.',
+            'Integrating LLMs like OpenAI, Google Gemini, and Groq takes more than an API call. In production, reliability depends on the backend engineering around the model.',
+            'With MOSS-AI-MAPPER.COM, the main problem was automating legacy-to-modern schema mapping and implicit foreign key discovery with Python, LangGraph, and the OpenAI LLM API without malformed outputs.',
           ],
       sections: [
         {
@@ -34,15 +34,15 @@ export function getWritings(locale: Locale): Record<string, WritingArticle> {
           heading: isFr ? 'Pourquoi le prompt ne suffit-il pas ?' : 'Why is the prompt not enough?',
           paragraphs: isFr
             ? [
-                'Un prompt bien écrit améliore la qualité d’une réponse, mais il ne garantit ni son format, ni sa durée, ni la sécurité de ce qui l’entoure. Dans InterviewIQ.AI, chaque session commence par l’analyse du CV PDF et des exigences du poste. Sans validation stricte des entrées et sans structure de données claire en MongoDB, la moindre variation casse l’expérience.',
-                'L’authentification Google OAuth avec gestion de session protège les parcours candidats, tandis que Node.js et Express orchestrent le traitement avant d’appeler les API Groq et Gemini. Le modèle devient ainsi un composant parmi d’autres, appelé avec des entrées contrôlées.',
+                'Un prompt bien écrit améliore la qualité d’une réponse, mais il ne garantit ni son format, ni sa durée, ni la sécurité de ce qui l’entoure. Dans MOSS-AI-MAPPER.COM, chaque migration commence par l’ingestion de schémas PostgreSQL ou SQL/DDL et d’un glossaire métier. Sans validation pré-exécution stricte, la moindre incohérence de type ou de contrainte casse la migration.',
+                'Le backend NestJS coordonne le staging sur AWS S3 tandis que le pipeline Python LangGraph appelle l’API OpenAI par étapes contrôlées : analyse de schéma, mapping sémantique, règles de transformation et validation.',
               ]
             : [
-                'A well-written prompt improves the quality of an answer, but it does not guarantee its format, its latency, or the safety of everything around it. In InterviewIQ.AI, every session begins by parsing a candidate’s resume PDF alongside the target job specification. Without strict server-side input validation and clean MongoDB models, edge-case payloads quickly break the flow.',
-                'Google OAuth with proper session handling protects user state, while Node.js and Express orchestrate parsing before calling the Groq and Gemini APIs. The model becomes one component among others, called with controlled input.',
+                'A well-written prompt improves the quality of an answer, but it does not guarantee its format, its latency, or the safety of everything around it. In MOSS-AI-MAPPER.COM, every run begins by ingesting PostgreSQL or SQL/DDL schemas alongside a Business Glossary. Without strict pre-execution validation, type mismatches and broken constraints quickly derail the migration.',
+                'The NestJS backend coordinates staging on AWS S3 while the Python LangGraph pipeline calls the OpenAI LLM API in controlled stages: schema analysis, semantic mapping, transformation rules, and validation.',
               ],
           inlineLinks: [
-            { text: 'InterviewIQ.AI', url: isFr ? '/fr/work/interviewiq' : '/work/interviewiq' },
+            { text: 'MOSS-AI-MAPPER.COM', url: isFr ? '/fr/work/moss-ai-mapper' : '/work/moss-ai-mapper' },
           ],
         },
         {
@@ -90,11 +90,11 @@ export function getWritings(locale: Locale): Record<string, WritingArticle> {
           paragraphs: isFr
             ? [
                 'Un appel à un modèle est un appel réseau comme un autre : il peut dépasser un délai, être limité en débit ou renvoyer une erreur temporaire. Le backend doit définir un délai maximal, réessayer les erreurs temporaires avec une attente croissante et renvoyer au frontend une erreur claire plutôt qu’un écran figé.',
-                'Utiliser deux fournisseurs, comme InterviewIQ.AI avec Groq et Gemini, rend aussi possible un repli sur le second lorsque le premier est indisponible. Dans tous les cas, l’utilisateur doit voir un état de chargement honnête et pouvoir relancer l’opération.',
+                'Découper le workflow en étapes distinctes, comme dans MOSS-AI-MAPPER.COM avec LangGraph, permet aussi de reprendre une étape précise sans tout relancer en cas d’erreur temporaire. Dans tous les cas, l’utilisateur doit voir un état de chargement honnête et pouvoir relancer l’opération.',
               ]
             : [
                 'A model call is a network call like any other: it can time out, hit a rate limit, or return a transient error. The backend should set a maximum wait, retry transient errors with a growing delay, and return a clear error to the frontend instead of a frozen screen.',
-                'Using two providers, as InterviewIQ.AI does with Groq and Gemini, also makes it possible to fall back to the second when the first is unavailable. Either way, the user should see an honest loading state and be able to retry.',
+                'Splitting the workflow into explicit stages, as MOSS-AI-MAPPER.COM does with LangGraph, also makes it possible to retry a single stage on transient failure without restarting the whole run. Either way, the user should see an honest loading state and be able to retry.',
               ],
         },
         {
@@ -122,16 +122,16 @@ export function getWritings(locale: Locale): Record<string, WritingArticle> {
           paragraphs: isFr
             ? [
                 'Un build multi-étapes utilise une première étape pour installer les dépendances et compiler l’application, puis copie uniquement le résultat dans une image finale légère. La documentation Docker présente cette technique comme un moyen de réduire la taille des images et de laisser les outils de build hors de l’image déployée.',
-                'Avec une base Alpine, l’image finale reste petite et identique entre le poste de développement et le VPS Linux. Une application IA doit se déployer de façon reproductible : ce qui fonctionne en local doit fonctionner de la même manière en production.',
-                'La même rigueur s’applique aux projets clients en production comme SSNLC.IN : routes d’authentification durcies, politiques CORS/CSP propres et mise en cache CDN.',
+                'Avec une base Alpine, l’image finale reste petite et identique entre le poste de développement et le VPS Windows. Une application IA doit se déployer de façon reproductible : ce qui fonctionne en local doit fonctionner de la même manière en production.',
+                'La même rigueur s’applique aux plateformes en production comme MOSSMED-AI.COM : microservices NestJS isolés, authentification JWT/refresh-cookie et téléversements S3 présignés.',
               ]
             : [
                 'A multi-stage build uses a first stage to install dependencies and compile the application, then copies only the result into a slim final image. The Docker documentation presents this technique as a way to shrink images and keep build tooling out of what you deploy.',
-                'With an Alpine base, the final image stays small and identical between local development and the Linux VPS. AI-backed software still needs reproducible deployments: what works locally should behave the same way in production.',
-                'The same discipline carries over to live client portals like SSNLC.IN, from hardening API auth routes and tightening CORS/CSP headers to tuning CDN caching.',
+                'With an Alpine base, the final image stays small and identical between local development and the Windows VPS. AI-backed software still needs reproducible deployments: what works locally should behave the same way in production.',
+                'The same discipline carries over to live platforms like MOSSMED-AI.COM, from schema-isolated NestJS microservices and JWT/refresh-cookie auth to S3 presigned uploads.',
               ],
           inlineLinks: [
-            { text: 'SSNLC.IN', url: isFr ? '/fr/work/ssnlc' : '/work/ssnlc' },
+            { text: 'MOSSMED-AI.COM', url: isFr ? '/fr/work/mossmed-ai' : '/work/mossmed-ai' },
           ],
         },
         {
@@ -191,10 +191,10 @@ export function getWritings(locale: Locale): Record<string, WritingArticle> {
         : 'Shipping for production means owning the whole path: a Next.js frontend, an Express API, a database, a reverse proxy with automatic HTTPS, and a pipeline that deploys the same way every time.',
       intro: isFr
         ? [
-            'Entre mes études en génie informatique à Pune, la maintenance de portails en ligne et l’hébergement sur Linux, mon travail couvre toute la chaîne jusqu’à la production.',
+            'Entre mon B.Tech en Artificial Intelligence & Data Science à Nagpur, la maintenance de portails en ligne et l’hébergement sur Windows, mon travail couvre toute la chaîne jusqu’à la production.',
           ]
         : [
-            'Between Computer Engineering coursework in Pune, maintaining live portals, and running self-hosted Linux servers, my work centers on owning the full stack in production.',
+            'Between my B.Tech in Artificial Intelligence & Data Science in Nagpur, maintaining live portals, and running self-hosted Windows servers, my work centers on owning the full stack in production.',
           ],
       sections: [
         {
@@ -205,34 +205,34 @@ export function getWritings(locale: Locale): Record<string, WritingArticle> {
             : 'What does it mean to maintain a live system?',
           paragraphs: isFr
             ? [
-                'Concevoir et maintenir SSNLC.IN pour le SSNLC Law College m’a appris à gérer tout le cycle de vie d’un produit : frontend Next.js, API REST Express.js, MongoDB Atlas, workflow d’admissions en ligne et tableau de bord d’administration.',
+                'Concevoir et maintenir MOSSMED-AI.COM (HealthBook AI) m’a appris à gérer tout le cycle de vie d’une plateforme multi-portails : frontend Next.js 16, 10 microservices NestJS, PostgreSQL 16 sur AWS RDS et infrastructure AWS Fargate en Terraform.',
                 'Un site en production se maintient autant qu’il se construit : correctifs, contenus à jour, certificats valides, sauvegardes et surveillance. Les visiteurs ne voient que le résultat, mais chaque élément doit continuer à fonctionner après la livraison.',
                 'En parallèle, j’ai développé une plateforme de gestion média sur mesure pour un photographe commercial en intégrant Cloud Firestore et le stockage objet Cloudflare R2.',
               ]
             : [
-                'Engineering and maintaining SSNLC.IN for SSNLC Law College meant owning the entire lifecycle: Next.js frontend, Express.js REST API, MongoDB Atlas, an online admissions inquiry workflow, and an administrative dashboard.',
+                'Engineering and maintaining MOSSMED-AI.COM (HealthBook AI) meant owning the entire lifecycle of a multi-portal healthcare platform: Next.js 16 frontend, 10 NestJS microservices, PostgreSQL 16 on AWS RDS, and Terraform-managed AWS Fargate infrastructure.',
                 'A live site is maintained as much as it is built: fixes, up-to-date content, valid certificates, backups and monitoring. Visitors only see the result, but every part has to keep working after delivery.',
                 'I also built a custom media management web app and portfolio for a commercial photographer, integrating Cloud Firestore with Cloudflare R2 object storage.',
               ],
           inlineLinks: [
-            { text: 'SSNLC.IN', url: isFr ? '/fr/work/ssnlc' : '/work/ssnlc' },
+            { text: 'MOSSMED-AI.COM', url: isFr ? '/fr/work/mossmed-ai' : '/work/mossmed-ai' },
           ],
-          media: { tag: 'video', caption: 'SSNLC.IN: NEXT + EXPRESS + MONGO', variant: 'hero-ui', accent: '#60aaff' },
+          media: { tag: 'video', caption: 'MOSSMED-AI.COM: NEXT.JS 16 + NESTJS + AWS FARGATE', variant: 'hero-ui', accent: '#60aaff' },
         },
         {
           id: 'self-hosted-vps-and-devops',
-          label: isFr ? 'VPS Linux & DevOps' : 'Self-hosted VPS & DevOps',
+          label: isFr ? 'VPS Windows & DevOps' : 'Self-hosted VPS & DevOps',
           heading: isFr
-            ? 'Comment héberger une application sur un VPS Linux ?'
-            : 'How do you host an app on a Linux VPS?',
+            ? 'Comment héberger une application sur un VPS Windows ?'
+            : 'How do you host an app on a Windows VPS?',
           paragraphs: isFr
             ? [
-                'J’auto-héberge des applications de production sur des serveurs Linux VPS avec Docker, le reverse proxy Traefik, des certificats SSL/TLS Let’s Encrypt automatisés, Caddy et des pipelines GitHub Actions CI/CD.',
+                'J’auto-héberge des applications de production sur des serveurs Windows VPS avec Docker, le reverse proxy Traefik, des certificats SSL/TLS Let’s Encrypt automatisés, Caddy et des pipelines GitHub Actions CI/CD.',
                 'Le principe : chaque service tourne dans son conteneur, et un reverse proxy reçoit le trafic public, le dirige vers le bon conteneur et gère le HTTPS. La documentation de Traefik décrit des résolveurs de certificats ACME qui obtiennent et renouvellent les certificats Let’s Encrypt, et Caddy active le HTTPS automatiquement par défaut.',
                 'Le résultat : aucune manipulation manuelle de certificats, et un nouveau service se publie en ajoutant quelques lignes de configuration plutôt qu’en reconfigurant le serveur.',
               ]
             : [
-                'I self-host production applications on Linux VPS environments using Docker, Traefik reverse proxy, automated Let’s Encrypt SSL/TLS certificates, Caddy, and GitHub Actions CI/CD pipelines.',
+                'I self-host production applications on Windows VPS environments using Docker, Traefik reverse proxy, automated Let’s Encrypt SSL/TLS certificates, Caddy, and GitHub Actions CI/CD pipelines.',
                 'The principle: each service runs in its own container, and a reverse proxy receives public traffic, routes it to the right container and handles HTTPS. The Traefik documentation describes ACME certificate resolvers that obtain and renew Let’s Encrypt certificates, and Caddy enables HTTPS automatically by default.',
                 'The result is no manual certificate handling, and a new service goes live by adding a few lines of configuration rather than reconfiguring the server.',
               ],
@@ -246,12 +246,12 @@ export function getWritings(locale: Locale): Record<string, WritingArticle> {
             : 'What does a request travel through in production?',
           paragraphs: isFr
             ? [
-                'Sur SSNLC.IN, la requête d’un visiteur atteint d’abord le reverse proxy, qui termine le HTTPS et la transmet au conteneur Next.js. Les requêtes sous /api sont réécrites par Next.js vers le conteneur Express via le réseau Docker, et Express lit et écrit dans MongoDB Atlas, hébergé hors du VPS.',
-                'Garder ce chemin court facilite le diagnostic. Une page lente relève du frontend ou du CDN, un formulaire en échec relève de l’API, un avertissement de certificat relève du proxy. Chaque couche a ses propres journaux : le débogage commence par la couche qui correspond au symptôme.',
+                'Sur MOSSMED-AI.COM, une requête du frontend Next.js 16 atteint Amazon API Gateway (api.mossmed-ai.com), qui route en privé via un VPC Link et AWS Cloud Map vers les 10 microservices NestJS sur AWS Fargate, chacun isolé dans son schéma PostgreSQL 16 sur RDS.',
+                'Garder ce chemin clair facilite le diagnostic. Une page lente relève du frontend, une erreur métier relève d’un microservice NestJS, et les téléversements passent directement vers Amazon S3 via URL présignées.',
               ]
             : [
-                'On SSNLC.IN, a visitor’s request first reaches the reverse proxy, which terminates HTTPS and forwards it to the Next.js container. Requests under /api are rewritten by Next.js to the Express container over the Docker network, and Express reads and writes MongoDB Atlas, which is hosted outside the VPS.',
-                'Keeping this path short makes problems easier to locate. A slow page is a frontend or CDN question, a failing form is an API question, and a certificate warning is a proxy question. Each layer has its own logs, so debugging starts at the layer that matches the symptom.',
+                'On MOSSMED-AI.COM, a request from the Next.js 16 frontend hits Amazon API Gateway (api.mossmed-ai.com), which routes privately over a VPC Link and AWS Cloud Map into 10 NestJS microservices on AWS Fargate, each backed by its own isolated PostgreSQL 16 schema on RDS.',
+                'Keeping this path clear makes problems easier to locate. A slow page is a frontend question, a failing workflow points to a specific NestJS service, and medical file uploads go straight to Amazon S3 via short-lived presigned URLs.',
               ],
         },
         {
@@ -320,19 +320,19 @@ export function getWritings(locale: Locale): Record<string, WritingArticle> {
         },
         {
           id: 'social-impact-engineering',
-          label: isFr ? 'KisanPool & Hackathon' : 'KisanPool & Hackathon',
-          heading: isFr ? 'Qu’est-ce que KisanPool ?' : 'What is KisanPool?',
+          label: isFr ? 'Vision par ordinateur & Flask' : 'Computer vision & Flask',
+          heading: isFr ? 'Qu’est-ce que Dermatological-Detection-AI ?' : 'What is Dermatological-Detection-AI?',
           paragraphs: isFr
             ? [
-                'KisanPool est une application de transport partagé de produits pour les agriculteurs indiens. Elle associe la demande d’un agriculteur à un véhicule vérifié à proximité ayant de la place, partage le coût du trajet, suit le trajet en direct et verse automatiquement le transporteur à la livraison. Elle repose sur une application Expo, un backend Express avec Socket.io et MongoDB.',
-                'Le projet a remporté le prix Best Solution (Transportation & Mobility) au Smart Kopargaon Hackathon 2026.',
+                'Dermatological-Detection-AI est un prototype web éducatif en Python et Flask qui classe une image cutanée téléversée parmi neuf catégories à l’aide d’un modèle TensorFlow/Keras basé sur VGG19 pré-entraîné sur ImageNet.',
+                'Les images envoyées vers /upload sont redimensionnées en 256×256 avec Pillow et NumPy avant prédiction. Le projet sert à illustrer la classification d’images assistée par IA et l’information cutanée — et non à fournir un diagnostic médical.',
               ]
             : [
-                'KisanPool is a shared produce transport app for Indian farmers. It matches a farmer’s request to a nearby verified vehicle with spare capacity, splits the trip cost, tracks the trip live and pays the transporter automatically on delivery. It is built with an Expo app and an Express backend using Socket.io and MongoDB.',
-                'It won Best Solution (Transportation & Mobility) at Smart Kopargaon Hackathon 2026.',
+                'Dermatological-Detection-AI is an educational Python and Flask web prototype that classifies an uploaded skin image into nine categories using a TensorFlow/Keras model built on a frozen ImageNet-pretrained VGG19 feature extractor.',
+                'Images posted to /upload are resized to 256×256 with Pillow and NumPy and preprocessed for VGG19 before inference. It demonstrates AI-assisted image classification and skin-health information rather than a medical diagnosis.',
               ],
           inlineLinks: [
-            { text: 'KisanPool', url: isFr ? '/fr/work/kisanpool' : '/work/kisanpool' },
+            { text: 'Dermatological-Detection-AI', url: isFr ? '/fr/work/dermatological-ai' : '/work/dermatological-ai' },
           ],
           media: { tag: 'img', caption: 'System overview', variant: 'agent-sheet', accent: '#18181b' },
         },

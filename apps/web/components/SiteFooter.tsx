@@ -22,10 +22,15 @@ export default function SiteFooter({ locale }: { locale: Locale }) {
         <Link href={`${base}/writings`} className={LINK}>{locale === 'fr' ? 'Carnet' : 'Field notes'}</Link>
         <Link href={`${base}/services`} className={LINK}>Services</Link>
         <Link href={`${base}/audit`} className={LINK}>Audit</Link>
-        <a href="https://github.com/lokeshnix" target="_blank" rel="noopener noreferrer" className={LINK}>GitHub</a>
-        <a href="https://www.linkedin.com/in/abhay-jadhav-56a623309" target="_blank" rel="noopener noreferrer" className={LINK}>LinkedIn</a>
+        <a href="https://github.com/Mendkelokesh12" target="_blank" rel="noopener noreferrer" className={LINK}>
+          {locale === 'fr' ? 'GitHub (Personnel)' : 'GitHub (Personal)'}
+        </a>
+        <a href="https://github.com/lokeshmoss" target="_blank" rel="noopener noreferrer" className={LINK}>
+          {locale === 'fr' ? 'GitHub (Professionnel)' : 'GitHub (Professional)'}
+        </a>
+        <a href="https://www.linkedin.com/in/lokesh-mendake-1020a226b/" target="_blank" rel="noopener noreferrer" className={LINK}>LinkedIn</a>
       </nav>
-      <p className="mono">Pune, IN · 18.52° N, 73.86° E · UTC+5:30</p>
+      <p className="mono">Nagpur, IN · 21.15° N, 79.09° E · UTC+5:30</p>
     </footer>
   )
 }

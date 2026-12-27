@@ -13,14 +13,12 @@ const NAV = [
   { path: '/audit', en: 'Contact', fr: 'Contact' },
 ] as const
 
-const LANG_LINK = 'grid place-items-center min-w-[36px] min-h-[44px] no-underline'
 const ICON_LINK =
   'grid place-items-center w-[36px] h-[36px] [border:var(--hairline)] rounded-[8px] text-text-secondary hover:border-phosphor-50 hover:text-accent [@media(max-width:620px)]:hidden'
 
 export default function SiteHeader({ locale }: { locale: Locale }) {
   const pathname = usePathname() || '/'
   const enPath = pathname.replace(/^\/(?:en|fr)(?=\/|$)/, '') || '/'
-  const frPath = enPath === '/' ? '/fr' : `/fr${enPath}`
 
   const links = NAV.map((item) => ({
     path: item.path,
@@ -65,36 +63,44 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
             <span className="w-[6px] h-[6px] rounded-[50%] bg-status-success" aria-hidden="true" />
             {locale === 'fr' ? 'Disponible' : 'Open for work'}
           </Link>
-          <nav className="flex [font:12px_var(--font-geist-mono)]" aria-label="Language">
-            <Link
-              href={enPath}
-              className={`${LANG_LINK} ${locale === 'en' ? 'is-active text-text-primary' : 'text-text-muted'}`}
-              lang="en"
-            >
-              EN
-            </Link>
-            <Link
-              href={frPath}
-              className={`${LANG_LINK} ${locale === 'fr' ? 'is-active text-text-primary' : 'text-text-muted'}`}
-              lang="fr"
-            >
-              FR
-            </Link>
-          </nav>
+          <a
+            href="/Lokesh-Mendake-Resume.pdf"
+            download="Lokesh-Mendake-Resume.pdf"
+            className="inline-flex items-center gap-1.5 min-h-[34px] px-3 rounded-[999px] border border-solid border-phosphor-outline bg-[#78beff0d] text-accent [font:500_12px_var(--font-geist-mono)] whitespace-nowrap no-underline transition-[border-color,background-color,transform] duration-(--duration-quick) ease-out hover:border-phosphor-50 hover:bg-[#78beff1f] active:scale-(--scale-press)"
+          >
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+            </svg>
+            {locale === 'fr' ? 'CV' : 'Resume'}
+          </a>
           <a
             className={ICON_LINK}
-            href="https://github.com/lokeshnix"
+            href="https://github.com/Mendkelokesh12"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="GitHub"
+            aria-label={locale === 'fr' ? 'GitHub (Personnel — Mendkelokesh12)' : 'GitHub (Personal — Mendkelokesh12)'}
+            title={locale === 'fr' ? 'GitHub Personnel (@Mendkelokesh12)' : 'Personal GitHub (@Mendkelokesh12)'}
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12 2C6.48 2 2 6.48 2 12c0 4.43 2.86 8.16 6.84 9.49.5.09.69-.21.69-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.26-.45-1.28.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10Z" />
             </svg>
           </a>
           <a
+            className="inline-flex items-center gap-1 h-[36px] px-2 [border:var(--hairline)] rounded-[8px] text-text-secondary [font:500_11px_var(--font-geist-mono)] no-underline hover:border-phosphor-50 hover:text-accent [@media(max-width:620px)]:hidden"
+            href="https://github.com/lokeshmoss"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={locale === 'fr' ? 'GitHub (Professionnel — lokeshmoss)' : 'GitHub (Professional — lokeshmoss)'}
+            title={locale === 'fr' ? 'GitHub Professionnel (@lokeshmoss)' : 'Professional GitHub (@lokeshmoss)'}
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12c0 4.43 2.86 8.16 6.84 9.49.5.09.69-.21.69-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.26-.45-1.28.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10Z" />
+            </svg>
+            <span>PRO</span>
+          </a>
+          <a
             className={ICON_LINK}
-            href="https://www.linkedin.com/in/abhay-jadhav-56a623309"
+            href="https://www.linkedin.com/in/lokesh-mendake-1020a226b/"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"

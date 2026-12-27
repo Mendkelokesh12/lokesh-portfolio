@@ -1,0 +1,108 @@
+.card {
+  position: relative;
+  overflow: hidden;
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+/* Cursor-tracking phosphor spotlight */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    280px circle at var(--mx, 50%) var(--my, 50%),
+    rgb(var(--phosphor) / 0.16),
+    transparent 70%
+  );
+  transition: opacity var(--duration-fast) var(--ease-out);
+}
+
+/* Subtle animated top accent sheen */
+.card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 16%;
+  right: 16%;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--color-accent), transparent);
+  opacity: 0.35;
+  transition: opacity var(--duration-fast) var(--ease-out), left var(--duration-fast) var(--ease-out), right var(--duration-fast) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-phosphor-50);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35), 0 0 26px var(--color-phosphor-16);
+  }
+  .card:hover::before {
+    opacity: 1;
+  }
+  .card:hover::after {
+    opacity: 0.9;
+    left: 6%;
+    right: 6%;
+  }
+}
+
+.pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border-glass);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  line-height: 1;
+  transition:
+    transform var(--duration-press) var(--ease-out),
+    border-color var(--duration-quick) var(--ease-out),
+    background-color var(--duration-quick) var(--ease-out),
+    color var(--duration-quick) var(--ease-out),
+    box-shadow var(--duration-quick) var(--ease-out);
+}
+
+.pillIcon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pill:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--pill-accent, var(--color-accent)) 55%, transparent);
+    background: color-mix(in srgb, var(--pill-accent, var(--color-accent)) 11%, transparent);
+    color: var(--color-text-primary);
+    box-shadow: 0 4px 16px color-mix(in srgb, var(--pill-accent, var(--color-accent)) 18%, transparent);
+  }
+  .pill:hover .pillIcon {
+    transform: scale(1.14);
+  }
+}
+
+.pill:active {
+  transform: scale(var(--scale-press));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card::before,
+  .card::after,
+  .pill,
+  .pillIcon {
+    transition: none;
+    transform: none !important;
+  }
+}

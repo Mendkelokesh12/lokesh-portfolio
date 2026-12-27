@@ -55,7 +55,7 @@ export const SERVICES_COPY: Record<Locale, ServicesCopy> = {
       },
       {
         title: 'Deploy',
-        description: 'Configure Linux/Docker hosting, automate CI/CD, and hand over docs.',
+        description: 'Configure Windows/Docker hosting, automate CI/CD, and hand over docs.',
       },
     ],
     faqs: [
@@ -67,12 +67,12 @@ export const SERVICES_COPY: Record<Locale, ServicesCopy> = {
       {
         question: 'Do you handle hosting and deployment?',
         answer:
-          'Yes. I deploy containerized apps on Linux VPS servers with Docker and Docker Compose, put Traefik or Caddy in front with automatic Let’s Encrypt HTTPS, and automate releases with GitHub Actions. SSNLC.IN is deployed this way, and I hand over clear documentation at the end of every project.',
+          'Yes. I deploy containerized apps on Windows VPS servers with Docker and Docker Compose, put Traefik or Caddy in front with automatic Let’s Encrypt HTTPS, and automate releases with GitHub Actions. MOSSMED-AI.COM runs on AWS Fargate via Terraform, and I hand over clear documentation after every project.',
       },
       {
         question: 'Can you add AI to an existing app?',
         answer:
-          'Yes. I integrate Gemini and Groq language models into existing web apps for tasks such as PDF parsing, question generation, and structured data extraction. InterviewIQ.AI is an example: it reads a resume PDF and job description, generates tailored questions, and wraps every model call in strict server-side validation.',
+          'Yes. I integrate OpenAI, Gemini, and Groq models with Python LangGraph pipelines into web apps for schema mapping, document parsing, and structured extraction. MOSS-AI-MAPPER.COM is an example: it maps legacy database schemas, detects implicit foreign keys, and validates every run before export.',
       },
       {
         question: 'What’s in the free audit?',
@@ -82,7 +82,7 @@ export const SERVICES_COPY: Record<Locale, ServicesCopy> = {
       {
         question: 'Where are you based?',
         answer:
-          'I am based in Pune, Maharashtra, India, and freelance while completing a B.E. in Computer Engineering. You can reach me by email at lokeshmendke2003@gmail.com, on GitHub at github.com/lokeshnix, or on LinkedIn, or start with the free audit form to describe what you are building.',
+          'I am based in Nagpur, Maharashtra, India, and work as a freelance developer after completing my B.Tech in Artificial Intelligence & Data Science. You can reach me by email at lokeshmendke2003@gmail.com, on GitHub at github.com/lokeshnix, or on LinkedIn, or start with the free audit form to describe what you are building.',
       },
     ],
   },
@@ -96,13 +96,13 @@ export const SERVICES_COPY: Record<Locale, ServicesCopy> = {
     },
     ledes: {
       services:
-        'Je propose trois services : le développement web full-stack, l’intégration d’IA et l’automatisation, et le DevOps et l’infrastructure. En bref, je construis l’application web, j’y connecte des fonctionnalités IA et je configure les serveurs Linux qui l’hébergent, pour qu’une seule personne suive le projet de la première esquisse à la mise en ligne.',
+        'Je propose trois services : le développement web full-stack, l’intégration d’IA et l’automatisation, et le DevOps et l’infrastructure. En bref, je construis l’application web, j’y connecte des fonctionnalités IA et je configure les serveurs Windows qui l’hébergent, pour qu’une seule personne suive le projet de la première esquisse à la mise en ligne.',
       work:
-        'J’ai livré un portail universitaire en production (SSNLC.IN), une application d’entretiens IA (InterviewIQ.AI), une application de transport partagé de produits primée en hackathon (KisanPool) et une infrastructure VPS auto-hébergée. Chaque étude de cas détaille la stack, les livrables et les points techniques clés.',
+        'J’ai livré une plateforme de santé multi-portails en production (MOSSMED-AI.COM), un studio de migration de bases de données IA (MOSS-AI-MAPPER.COM), un prototype de classification d’images cutanées VGG19 (Dermatological-Detection-AI) et une infrastructure VPS auto-hébergée. Chaque étude de cas détaille la stack, les livrables et les points techniques clés.',
       process:
         'Chaque projet suit quatre étapes : découvrir, planifier, construire et déployer. Les besoins et les parcours utilisateurs viennent en premier, puis la stack et le schéma de base de données, puis de petites itérations testées, et enfin la configuration du serveur, le déploiement et la documentation.',
       stack:
-        'Ma stack : React, Next.js et TypeScript pour l’interface, Node.js, Express et FastAPI pour les API, MongoDB, PostgreSQL et Cloud Firestore pour les données, et Docker, Linux, Traefik et Caddy pour l’infrastructure et le déploiement.',
+        'Ma stack : React, Next.js et TypeScript pour l’interface, Node.js, Express et FastAPI pour les API, MongoDB, PostgreSQL et Cloud Firestore pour les données, et Docker, Windows, Traefik et Caddy pour l’infrastructure et le déploiement.',
     },
     processName: 'Comment se déroule un projet web full-stack avec Lokesh Mendake',
     processDescription:
@@ -126,7 +126,7 @@ export const SERVICES_COPY: Record<Locale, ServicesCopy> = {
       {
         title: 'Déployer',
         description:
-          'Configurer le serveur, déployer et livrer la documentation. L’hébergement repose sur Docker et un VPS Linux avec HTTPS géré automatiquement, et les mises en production peuvent être automatisées avec GitHub Actions. Une documentation écrite facilite la maintenance.',
+          'Configurer le serveur, déployer et livrer la documentation. L’hébergement repose sur Docker et un VPS Windows avec HTTPS géré automatiquement, et les mises en production peuvent être automatisées avec GitHub Actions. Une documentation écrite facilite la maintenance.',
       },
     ],
     faqs: [
@@ -141,14 +141,14 @@ export const SERVICES_COPY: Record<Locale, ServicesCopy> = {
           'Le coût dépend du périmètre : nombre de rôles utilisateurs, intégrations comme les paiements ou l’IA, et inclusion ou non de l’hébergement et du déploiement. Je ne publie pas de grille de prix fixe. Envoyez vos besoins via l’audit gratuit ou mes coordonnées et je vous répondrai avec une estimation fondée sur les fonctionnalités réellement nécessaires.',
       },
       {
-        question: 'Un freelance étudiant peut-il héberger et déployer mon application sur un VPS ?',
+        question: 'Pouvez-vous héberger et déployer mon application sur un VPS ?',
         answer:
-          'Oui. Je déploie des applications conteneurisées sur des VPS Linux avec Docker et Docker Compose, derrière Traefik ou Caddy avec HTTPS Let’s Encrypt automatique, et j’automatise les mises en production avec GitHub Actions. SSNLC.IN, un portail universitaire en production, est déployé ainsi, et je livre la documentation en fin de projet.',
+          'Oui. Je déploie des applications conteneurisées sur des VPS Windows avec Docker et Docker Compose, derrière Traefik ou Caddy avec HTTPS Let’s Encrypt automatique, et j’automatise les mises en production avec GitHub Actions. MOSSMED-AI.COM tourne sur AWS Fargate via Terraform, et je livre la documentation en fin de projet.',
       },
       {
         question: 'Pouvez-vous ajouter des fonctionnalités IA comme Gemini ou Groq à une application existante ?',
         answer:
-          'Oui. J’intègre les modèles Gemini et Groq dans des applications web pour lire des PDF, générer des questions ou extraire des données structurées. InterviewIQ.AI en est un exemple : il lit un CV en PDF et une fiche de poste, génère des questions d’entretien et protège chaque appel au modèle par une validation stricte côté serveur.',
+          'Oui. J’intègre les modèles OpenAI, Gemini et Groq avec des pipelines Python LangGraph dans des applications web pour le mapping de schémas et l’extraction structurée. MOSS-AI-MAPPER.COM en est un exemple : il mappe des schémas legacy, détecte les clés étrangères implicites et valide chaque migration.',
       },
       {
         question: 'Que comprend l’audit web et système gratuit ?',
@@ -158,12 +158,12 @@ export const SERVICES_COPY: Record<Locale, ServicesCopy> = {
       {
         question: 'Avec quelles technologies travaillez-vous ?',
         answer:
-          'Ma stack principale : React, Next.js et TypeScript côté frontend, Node.js, Express et Python FastAPI côté backend, MongoDB, PostgreSQL et Cloud Firestore pour les données, et Docker, Linux, Traefik et Caddy pour l’infrastructure. J’utilise aussi les API Gemini et Groq pour ajouter des fonctionnalités IA aux applications.',
+          'Ma stack principale : React, Next.js et TypeScript côté frontend, Node.js, Express et Python FastAPI côté backend, MongoDB, PostgreSQL et Cloud Firestore pour les données, et Docker, Windows, Traefik et Caddy pour l’infrastructure. J’utilise aussi les API Gemini et Groq pour ajouter des fonctionnalités IA aux applications.',
       },
       {
         question: 'Où êtes-vous basé et comment vous contacter ?',
         answer:
-          'Je suis basé à Pune, dans le Maharashtra, en Inde, et je travaille en freelance en préparant un B.E. en génie informatique. Vous pouvez m’écrire à lokeshmendke2003@gmail.com, me trouver sur GitHub (github.com/lokeshnix) ou LinkedIn, ou commencer par le formulaire d’audit gratuit pour décrire votre projet.',
+          'Je suis basé à Nagpur, dans le Maharashtra, en Inde, et je travaille en freelance après avoir obtenu mon B.Tech en Artificial Intelligence & Data Science. Vous pouvez m’écrire à lokeshmendke2003@gmail.com, me trouver sur GitHub (github.com/lokeshnix) ou LinkedIn, ou commencer par le formulaire d’audit gratuit pour décrire votre projet.',
       },
     ],
   },

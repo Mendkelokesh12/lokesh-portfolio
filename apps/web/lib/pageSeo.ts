@@ -47,11 +47,11 @@ export function homeSeo(locale: Locale): SeoHeadInput {
     alternateEnPath: '/',
     alternateFrPath: '/fr',
     title: locale === 'fr'
-      ? 'Lokesh Mendake — Développeur Full-Stack à Pune, Inde'
-      : 'Lokesh Mendake — Full-Stack Developer in Pune, India',
+      ? 'Lokesh Mendake — Développeur Full-Stack à Nagpur, Inde'
+      : 'Lokesh Mendake — Full-Stack Developer in Nagpur, India',
     description: locale === 'fr'
-      ? 'Lokesh Mendake, développeur Full-Stack à Pune : applications web, intégrations IA et infrastructure Docker sur VPS. Voir ses projets ou demander un audit.'
-      : 'Lokesh Mendake is a Full-Stack Developer in Pune, India building web apps, AI integrations and Docker VPS infrastructure. See his work or request a free audit.',
+      ? 'Lokesh Mendake, développeur Full-Stack à Nagpur : applications web, intégrations IA et infrastructure Docker sur VPS. Voir ses projets ou demander un audit.'
+      : 'Lokesh Mendake is a Full-Stack Developer in Nagpur, India building web apps, AI integrations and Docker VPS infrastructure. See his work or get a free audit.',
     schemas: [buildPersonSchema(locale), buildWebsiteSchema(locale)],
   }
 }
@@ -66,10 +66,10 @@ export function aboutSeo(locale: Locale): SeoHeadInput {
     ogType: 'profile',
     title: locale === 'fr'
       ? 'À propos de Lokesh Mendake — Développeur Full-Stack'
-      : 'About Lokesh Mendake — Full-Stack Developer, Pune',
+      : 'About Lokesh Mendake — Full-Stack Developer, Nagpur',
     description: locale === 'fr'
-      ? 'Développeur Full-Stack et étudiant en génie informatique à Pune, spécialisé en React, Next.js, Node.js, FastAPI et Docker. Voir son parcours.'
-      : 'Full-Stack Developer and B.E. Computer Engineering student in Pune specializing in React, Next.js, Node.js, FastAPI and Docker. Read his background and skills.',
+      ? 'Développeur Full-Stack diplômé B.Tech en IA & Data Science à Nagpur, spécialisé en React, Next.js, Node.js, FastAPI et Docker. Voir son parcours.'
+      : 'Full-Stack Developer and B.Tech graduate in AI & Data Science in Nagpur specializing in React, Next.js, Node.js, FastAPI and Docker. Read his background.',
     schemas: [
       buildProfilePageSchema(locale),
       buildPersonSchema(locale),
@@ -141,8 +141,8 @@ export function workListSeo(locale: Locale): SeoHeadInput {
   const path = localePath(locale, '/work')
   const title = locale === 'fr' ? 'Projets & Études de cas — Lokesh Mendake' : 'Projects & Case Studies — Lokesh Mendake'
   const description = locale === 'fr'
-    ? 'Études de cas de Lokesh Mendake : SSNLC.IN, InterviewIQ.AI, KisanPool et une infrastructure VPS auto-hébergée. Découvrez les projets et leur stack.'
-    : 'Case studies by Lokesh Mendake: SSNLC.IN, InterviewIQ.AI, KisanPool and a self-hosted VPS stack. Browse the projects and the stack behind each one.'
+    ? 'Études de cas de Lokesh Mendake : MOSSMED-AI.COM (HealthBook AI), MOSS-AI-MAPPER.COM et Dermatological-Detection-AI. Voir les projets et leur stack.'
+    : 'Case studies by Lokesh Mendake: MOSSMED-AI.COM (HealthBook AI), MOSS-AI-MAPPER.COM, and Dermatological-Detection-AI. Browse the projects and stacks.'
   const projects = getAllLocalizedProjects(locale)
   return {
     locale,
@@ -231,24 +231,24 @@ const ARTICLE_SEO: Record<Locale, Record<string, { title: string; description: s
     'words-about-ai': {
       title: 'AI Integrations & Backend Craft — Lokesh Mendake',
       description:
-        'How InterviewIQ.AI pairs Gemini and Groq with strict validation, MongoDB, Google OAuth and Alpine Docker builds. Read the engineering notes.',
+        'How MOSS-AI-MAPPER.COM pairs Python LangGraph and OpenAI with strict validation, NestJS, PostgreSQL and AWS S3. Read the engineering notes.',
     },
     'portfolio-update': {
       title: 'Shipping for Production: Next.js & VPS | Lokesh Mendake',
       description:
-        'Notes from Pune on shipping SSNLC.IN, KisanPool, Firestore with Cloudflare R2, and self-hosted Docker and Traefik. Read the full write-up.',
+        'Notes from Nagpur on shipping MOSSMED-AI.COM, Dermatological-Detection-AI, Firestore with Cloudflare R2, and Docker with Traefik. Read the full write-up.',
     },
   },
   fr: {
     'words-about-ai': {
       title: 'L’IA et le savoir-faire backend — Lokesh Mendake',
       description:
-        'Comment InterviewIQ.AI associe Gemini et Groq à une validation stricte, MongoDB, Google OAuth et Docker Alpine. Lire les notes d’ingénierie.',
+        'Comment MOSS-AI-MAPPER.COM associe Python LangGraph et OpenAI à une validation stricte, NestJS, PostgreSQL et AWS S3. Lire les notes d’ingénierie.',
     },
     'portfolio-update': {
       title: 'Livrer en production : Next.js & VPS | Lokesh Mendake',
       description:
-        'Retours de Pune sur SSNLC.IN, KisanPool, Firestore avec Cloudflare R2 et Docker derrière Traefik en auto-hébergement. Lire l’article complet.',
+        'Retours de Nagpur sur MOSSMED-AI.COM, Dermatological-Detection-AI, Firestore avec Cloudflare R2 et Docker derrière Traefik. Lire l’article complet.',
     },
   },
 }

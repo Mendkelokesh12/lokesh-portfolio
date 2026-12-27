@@ -311,7 +311,7 @@ export default function FreeAuditForm({
             </li>
             <li className="flex min-h-[32px] flex-wrap items-center gap-[8px] text-text-primary">
               <span className="text-text-muted">{isFr ? 'Lieu' : 'Location'}</span>
-              Pune, IN · UTC+5:30
+              Nagpur, IN · UTC+5:30
             </li>
           </ul>
         </div>
