@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://abhay.runs-on.dev/sitemap.xml
+Sitemap: https://lokesh-portfolio-pi-seven.vercel.app/sitemap.xml

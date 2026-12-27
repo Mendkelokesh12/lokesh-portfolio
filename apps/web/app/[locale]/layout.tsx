@@ -44,7 +44,7 @@ const publicSans = localFont({
 const INTRO_GATE_SCRIPT =
   "try{if(!sessionStorage.getItem('lunar-intro-seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&location.pathname.replace(/\\/$/,'').replace(/^\\/fr$/,'')==='')document.documentElement.classList.add('lunar-intro')}catch(e){}"
 
-const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || 'GxQQ0BxHjFfjhPg5U7iH8o7o-LH8dEsl4mRKJapEUDE'
+const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || ''
 const bingVerification = process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION || ''
 
 export const metadata: Metadata = {

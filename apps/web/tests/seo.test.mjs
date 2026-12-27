@@ -50,7 +50,7 @@ function decodeEntities(text) {
 }
 
 function canonicalUrl(route) {
-  return route === '/' ? 'https://abhay.runs-on.dev/' : `https://abhay.runs-on.dev${route}`
+  return route === '/' ? 'https://lokesh-portfolio-pi-seven.vercel.app/' : `https://lokesh-portfolio-pi-seven.vercel.app${route}`
 }
 
 test('robots.txt allows public pages and assets, blocks /api/, and declares sitemap', () => {
@@ -59,7 +59,7 @@ test('robots.txt allows public pages and assets, blocks /api/, and declares site
   assert.match(robots, /Allow:\s*\//i)
   assert.match(robots, /Disallow:\s*\/api\//i)
   assert.equal(/Disallow:\s*\/_nuxt\//i.test(robots), false)
-  assert.match(robots, /Sitemap:\s*https:\/\/abhay\.runs-on\.dev\/sitemap\.xml/i)
+  assert.match(robots, /Sitemap:\s*https:\/\/lokesh-portfolio-pi-seven\.vercel\.app\/sitemap\.xml/i)
 })
 
 test('og-image.png exists as a 1200x630 PNG asset', () => {
@@ -135,7 +135,7 @@ test('built SEO output validates metadata, canonicals, hreflang, sitemap, JSON-L
 
     assert.match(head, /<meta[^>]+property="og:title"/)
     assert.match(head, /<meta[^>]+property="og:description"/)
-    assert.match(head, /<meta[^>]+property="og:image"[^>]+content="https:\/\/abhay\.runs-on\.dev\/og-image\.png"/)
+    assert.match(head, /<meta[^>]+property="og:image"[^>]+content="https:\/\/lokesh-portfolio-pi-seven\.vercel\.app\/og-image\.png"/)
     assert.match(head, /<meta[^>]+name="twitter:card"[^>]+content="summary_large_image"/)
 
     const ldMatches = [...html.matchAll(/<script[^>]+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]

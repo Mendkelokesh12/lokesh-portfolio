@@ -3,22 +3,22 @@
 > Full-Stack Developer & B.Tech graduate in Artificial Intelligence & Data Science in Nagpur, Maharashtra, India, building and deploying web applications, REST APIs, AI integrations, and cloud Docker infrastructure.
 
 ## Pages
-- [Home (English)](https://abhay.runs-on.dev/): Portfolio overview, selected projects, case studies, and interactive showcase.
-- [Accueil (Français)](https://abhay.runs-on.dev/fr): French version of the portfolio showcase.
-- [About](https://abhay.runs-on.dev/about): Background, technical skills across Frontend, Backend, Databases, DevOps, AI & Tools, and education.
-- [Services](https://abhay.runs-on.dev/services): Full-stack web and REST API engineering, AI integrations, and Windows VPS DevOps hardening, with a four-step process and an FAQ covering scope, cost, hosting, AI features and the free audit.
-- [Work](https://abhay.runs-on.dev/work): Selected full-stack, AI, and DevOps case studies.
-- [Writings](https://abhay.runs-on.dev/writings): Engineering notes on production systems, Docker/Traefik hosting, and LLM backend architecture.
-- [Free Web & System Audit](https://abhay.runs-on.dev/audit): Request a free performance, auth, CORS/CSP, and caching audit.
+- [Home (English)](https://lokesh-portfolio-pi-seven.vercel.app/): Portfolio overview, selected projects, case studies, and interactive showcase.
+- [Accueil (Français)](https://lokesh-portfolio-pi-seven.vercel.app/fr): French version of the portfolio showcase.
+- [About](https://lokesh-portfolio-pi-seven.vercel.app/about): Background, technical skills across Frontend, Backend, Databases, DevOps, AI & Tools, and education.
+- [Services](https://lokesh-portfolio-pi-seven.vercel.app/services): Full-stack web and REST API engineering, AI integrations, and Windows VPS DevOps hardening, with a four-step process and an FAQ covering scope, cost, hosting, AI features and the free audit.
+- [Work](https://lokesh-portfolio-pi-seven.vercel.app/work): Selected full-stack, AI, and DevOps case studies.
+- [Writings](https://lokesh-portfolio-pi-seven.vercel.app/writings): Engineering notes on production systems, Docker/Traefik hosting, and LLM backend architecture.
+- [Free Web & System Audit](https://lokesh-portfolio-pi-seven.vercel.app/audit): Request a free performance, auth, CORS/CSP, and caching audit.
 
 ## Selected Projects & Case Studies
-- [MOSSMED-AI.COM: HealthBook AI (Moss Med AI)](https://abhay.runs-on.dev/work/mossmed-ai): Multi-portal healthcare platform at mossmed-ai.com with Next.js 16, 10 NestJS microservices, PostgreSQL 16 on AWS RDS, and Terraform-managed AWS Fargate.
-- [MOSS-AI-MAPPER.COM: MOSS AI Data Migration Studio](https://abhay.runs-on.dev/work/moss-ai-mapper): AI-powered database migration studio pairing React, TypeScript, NestJS, Python LangGraph, OpenAI LLM API, PostgreSQL, and AWS S3 for schema mapping, implicit FK discovery, validation, ER diagrams, and SQL/PDF/Excel export.
-- [Dermatological-Detection-AI](https://abhay.runs-on.dev/work/dermatological-ai): Educational Python/Flask and TensorFlow/Keras VGG19 skin-image classification prototype (9 categories, 256×256 Pillow/NumPy preprocessing, Bootstrap 5.3.2; not a medical diagnostic tool).
+- [MOSSMED-AI.COM: HealthBook AI (Moss Med AI)](https://lokesh-portfolio-pi-seven.vercel.app/work/mossmed-ai): Multi-portal healthcare platform at mossmed-ai.com with Next.js 16, 10 NestJS microservices, PostgreSQL 16 on AWS RDS, and Terraform-managed AWS Fargate.
+- [MOSS-AI-MAPPER.COM: MOSS AI Data Migration Studio](https://lokesh-portfolio-pi-seven.vercel.app/work/moss-ai-mapper): AI-powered database migration studio pairing React, TypeScript, NestJS, Python LangGraph, OpenAI LLM API, PostgreSQL, and AWS S3 for schema mapping, implicit FK discovery, validation, ER diagrams, and SQL/PDF/Excel export.
+- [Dermatological-Detection-AI](https://lokesh-portfolio-pi-seven.vercel.app/work/dermatological-ai): Educational Python/Flask and TensorFlow/Keras VGG19 skin-image classification prototype (9 categories, 256×256 Pillow/NumPy preprocessing, Bootstrap 5.3.2; not a medical diagnostic tool).
 
 ## Engineering Notes
-- [AI integrations & backend craft](https://abhay.runs-on.dev/writings/words-about-ai): Building reliable LLM workflows with Gemini and Groq structured output, strict server-side validation, failure handling, testing, OAuth, and multi-stage Docker builds. Cites Gemini, Groq, OWASP and Docker documentation.
-- [Shipping for production](https://abhay.runs-on.dev/writings/portfolio-update): End-to-end full-stack delivery from Next.js and Express APIs to self-hosted Windows VPS hosting with Traefik, Caddy, CORS/CSP and GitHub Actions. Cites Traefik, Caddy, MDN and GitHub documentation.
+- [AI integrations & backend craft](https://lokesh-portfolio-pi-seven.vercel.app/writings/words-about-ai): Building reliable LLM workflows with Gemini and Groq structured output, strict server-side validation, failure handling, testing, OAuth, and multi-stage Docker builds. Cites Gemini, Groq, OWASP and Docker documentation.
+- [Shipping for production](https://lokesh-portfolio-pi-seven.vercel.app/writings/portfolio-update): End-to-end full-stack delivery from Next.js and Express APIs to self-hosted Windows VPS hosting with Traefik, Caddy, CORS/CSP and GitHub Actions. Cites Traefik, Caddy, MDN and GitHub documentation.
 
 ## Contact
 - [GitHub (Personal)](https://github.com/Mendkelokesh12): Personal repositories and projects.

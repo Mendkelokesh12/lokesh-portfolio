@@ -126,7 +126,7 @@ export function auditSeo(locale: Locale): SeoHeadInput {
         url: toAbsoluteUrl(path),
         name: locale === 'fr' ? 'Audit Web & Système Gratuit — Lokesh Mendake' : 'Free Web & System Audit — Lokesh Mendake',
         inLanguage: locale === 'fr' ? 'fr-FR' : 'en-US',
-        mainEntity: { '@id': 'https://abhay.runs-on.dev/#person' },
+        mainEntity: { '@id': 'https://lokesh-portfolio-pi-seven.vercel.app/#person' },
       },
       buildPersonSchema(locale),
       buildBreadcrumbSchema(path, [

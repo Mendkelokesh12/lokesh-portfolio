@@ -12,7 +12,7 @@ web
 
 ## Product Purpose
 
-Lokesh Mendake's (`LOKESHNIX`) personal engineering portfolio (`https://abhay.runs-on.dev/`). It demonstrates full-stack web, API, AI integration, and Windows VPS infrastructure engineering through case studies, technical writing, a developer dossier, a services breakdown, and live interactive software—converting visits into project inquiries, free system audit requests, or direct outreach via email, LinkedIn, and GitHub.
+Lokesh Mendake's (`LOKESHNIX`) personal engineering portfolio (`https://lokesh-portfolio-pi-seven.vercel.app/`). It demonstrates full-stack web, API, AI integration, and Windows VPS infrastructure engineering through case studies, technical writing, a developer dossier, a services breakdown, and live interactive software—converting visits into project inquiries, free system audit requests, or direct outreach via email, LinkedIn, and GitHub.
 
 ## Positioning
 

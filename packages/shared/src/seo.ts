@@ -1,6 +1,6 @@
 import type { Locale, WorkCaseStudy, WritingArticle } from './data/types.ts'
 
-export const SITE_URL = 'https://abhay.runs-on.dev'
+export const SITE_URL = 'https://lokesh-portfolio-pi-seven.vercel.app'
 export const SITE_NAME = 'Lokesh Mendake'
 export const OG_IMAGE_URL = `${SITE_URL}/og-image.png`
 export const PERSON_ID = `${SITE_URL}/#person`
