@@ -116,7 +116,7 @@ const DATE = /^\d{4}-\d{2}-\d{2}$/
 const LEVELS = ['NONE', 'FIRST_QUARTILE', 'SECOND_QUARTILE', 'THIRD_QUARTILE', 'FOURTH_QUARTILE']
 
 function shape(total: number, days: ContributionDay[]): Contributions | null {
-  if (!Number.isInteger(total) || total < 0 || days.length < 150) return null
+  if (!Number.isInteger(total) || total < 0 || days.length < 300) return null
   days.sort((a, b) => a.date.localeCompare(b.date))
   return { total, days }
 }
