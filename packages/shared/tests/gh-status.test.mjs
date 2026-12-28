@@ -48,7 +48,7 @@ test('shapeStatus builds the payload and falls back safely', () => {
 
   // a non GitHub URL is never passed through to the page
   const evil = { ...commit, html_url: 'javascript:alert(1)' }
-  assert.equal(shapeStatus({ name: 'site' }, evil)?.url, 'https://github.com/Mendkelokesh12')
+  assert.equal(shapeStatus({ name: 'site' }, evil)?.url, 'https://github.com/lokeshmoss')
 
   assert.equal(shapeStatus(null, commit), null)
   assert.equal(shapeStatus(repo, null), null)

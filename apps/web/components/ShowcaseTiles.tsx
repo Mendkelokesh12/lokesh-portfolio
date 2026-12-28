@@ -146,20 +146,20 @@ export default function ShowcaseTiles({ locale }: { locale: Locale }) {
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <a
               className={`${TAG} self-start min-h-[24px] no-underline`}
-              href="https://github.com/Mendkelokesh12"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span className={s.live} aria-hidden="true" />
-              {locale === 'fr' ? 'GitHub Personnel' : 'GitHub Personal'} · @Mendkelokesh12 ↗
-            </a>
-            <a
-              className={`${TAG} self-start min-h-[24px] no-underline`}
               href="https://github.com/lokeshmoss"
               target="_blank"
               rel="noopener noreferrer"
             >
+              <span className={s.live} aria-hidden="true" />
               {locale === 'fr' ? 'GitHub Pro' : 'GitHub Pro'} · @lokeshmoss ↗
+            </a>
+            <a
+              className={`${TAG} self-start min-h-[24px] no-underline`}
+              href="https://github.com/Mendkelokesh12"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {locale === 'fr' ? 'GitHub Personnel' : 'GitHub Personal'} · @Mendkelokesh12 ↗
             </a>
           </div>
           {graph ? (
