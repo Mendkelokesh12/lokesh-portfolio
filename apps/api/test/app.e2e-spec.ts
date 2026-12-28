@@ -72,7 +72,9 @@ describe('API (e2e)', () => {
     const valid = { locale: 'en', messages: [{ role: 'user', content: 'Who is Lokesh?' }] }
 
     it('returns the Gemini reply', async () => {
-      fetchMock.mockResolvedValueOnce(jsonResponse({ candidates: [{ content: { parts: [{ text: ' Hello ' }] } }] }))
+      fetchMock.mockResolvedValueOnce(
+        jsonResponse({ steps: [{ type: 'model_output', content: [{ type: 'text', text: ' Hello ' }] }] }),
+      )
       const res = await request(app.getHttpServer())
         .post('/api/chat')
         .set('x-real-ip', nextIp())
@@ -80,7 +82,7 @@ describe('API (e2e)', () => {
         .expect(200)
       expect(res.body).toEqual({ reply: 'Hello' })
       const [url, init] = fetchMock.mock.calls[0]
-      expect(String(url)).toContain(':generateContent')
+      expect(String(url)).toContain('/v1beta/interactions')
       expect(init.headers['x-goog-api-key']).toBe('test-key')
     })
 
