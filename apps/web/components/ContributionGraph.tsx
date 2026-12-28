@@ -33,15 +33,18 @@ export default function ContributionGraph({
 }) {
   const fr = locale === 'fr'
 
+  // Show only the last 6 months (~26 weeks / 182 days) if a full-year fallback is returned.
+  const recentDays = useMemo(() => (days.length > 190 ? days.slice(-182) : days), [days])
+
   // Columns are weeks starting on Sunday, as on the GitHub profile.
   const cells = useMemo(() => {
-    const offset = days.length ? utc(days[0].date).getUTCDay() : 0
-    return days.map((day, i) => ({
+    const offset = recentDays.length ? utc(recentDays[0].date).getUTCDay() : 0
+    return recentDays.map((day, i) => ({
       ...day,
       x: Math.floor((i + offset) / 7) * STEP,
       y: 16 + ((i + offset) % 7) * 12,
     }))
-  }, [days])
+  }, [recentDays])
 
   const width = (cells.at(-1)?.x ?? 0) + STEP
 
@@ -69,7 +72,7 @@ export default function ContributionGraph({
     <div className="min-w-0">
       <p className="m-0 mb-[12px] text-text-primary text-[15px] font-medium">
         {total.toLocaleString(fr ? 'fr-FR' : 'en-GB')}{' '}
-        {fr ? 'contributions sur l’année écoulée' : 'contributions in the last year'}
+        {fr ? 'contributions sur les 6 derniers mois' : 'contributions in the last 6 months'}
       </p>
       <div
         ref={scroller}
@@ -78,7 +81,7 @@ export default function ContributionGraph({
         aria-label={fr ? 'Calendrier des contributions GitHub' : 'GitHub contribution calendar'}
       >
         <svg
-          className="block w-full min-w-[620px] h-auto"
+          className="block w-full min-w-[340px] max-w-[540px] h-auto"
           viewBox={`0 0 ${width} 100`}
           width={width}
           height={100}

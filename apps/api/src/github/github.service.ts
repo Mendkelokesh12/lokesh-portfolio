@@ -14,9 +14,9 @@ import { SwrCache } from './swr-cache'
 
 const USER_AGENT = 'lokeshnix-portfolio'
 
-const CONTRIBUTIONS_QUERY = `query($login: String!) {
+const CONTRIBUTIONS_QUERY = `query($login: String!, $from: DateTime!, $to: DateTime!) {
   user(login: $login) {
-    contributionsCollection {
+    contributionsCollection(from: $from, to: $to) {
       contributionCalendar { totalContributions weeks { contributionDays { date contributionLevel } } }
     }
   }
@@ -84,6 +84,9 @@ export class GithubService {
   private async loadContributions(): Promise<Contributions> {
     if (this.token) {
       try {
+        const to = new Date()
+        const from = new Date(to)
+        from.setUTCMonth(from.getUTCMonth() - 6)
         const response = await fetch('https://api.github.com/graphql', {
           method: 'POST',
           headers: {
@@ -91,7 +94,10 @@ export class GithubService {
             'user-agent': USER_AGENT,
             'content-type': 'application/json',
           },
-          body: JSON.stringify({ query: CONTRIBUTIONS_QUERY, variables: { login: GH_USER } }),
+          body: JSON.stringify({
+            query: CONTRIBUTIONS_QUERY,
+            variables: { login: GH_USER, from: from.toISOString(), to: to.toISOString() },
+          }),
           signal: AbortSignal.timeout(4000),
         })
         if (response.ok) {
