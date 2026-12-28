@@ -27,7 +27,7 @@ export const envValidationSchema = Joi.object({
 
   AUDIT_RECIPIENT: Joi.string().email().default('lokeshmendke2003@gmail.com'),
   RESEND_API_KEY: Joi.string().allow('').default(''),
-  RESEND_FROM: Joi.string().allow('').default('Portfolio Contact Form <audit@abhay.runs-on.dev>'),
+  RESEND_FROM: Joi.string().allow('').default('Portfolio Contact Form <onboarding@resend.dev>'),
 })
 
 export interface AppEnv {

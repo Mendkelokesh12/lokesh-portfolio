@@ -4,6 +4,7 @@
 services:
   - type: web
     name: portfolio-api
+    plan: free
     runtime: docker
     rootDir: .
     dockerfilePath: ./apps/api/Dockerfile
@@ -29,6 +30,6 @@ services:
       - key: RESEND_API_KEY
         sync: false
       - key: RESEND_FROM
-        value: "Portfolio Contact Form <audit@abhay.runs-on.dev>"
+        value: "Portfolio Contact Form <onboarding@resend.dev>"
       - key: AUDIT_RECIPIENT
         value: "lokeshmendke2003@gmail.com"
