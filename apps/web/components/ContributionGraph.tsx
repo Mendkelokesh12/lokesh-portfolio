@@ -7,19 +7,19 @@ const STEP = 13
 const utc = (date: string) => new Date(`${date}T00:00:00Z`)
 
 const LEVEL_FILL = [
-  'fill-[#ffffff12]',
-  'fill-[#78beff4d]',
-  'fill-[#78beff80]',
-  'fill-[#78beffb3]',
-  'fill-[#78beff]',
+  'fill-[var(--color-border-glass)]',
+  'fill-[rgb(var(--phosphor)/0.3)]',
+  'fill-[rgb(var(--phosphor)/0.5)]',
+  'fill-[rgb(var(--phosphor)/0.75)]',
+  'fill-[rgb(var(--phosphor))]',
 ] as const
 
 const LEVEL_BG = [
-  'bg-[#ffffff12]',
-  'bg-[#78beff4d]',
-  'bg-[#78beff80]',
-  'bg-[#78beffb3]',
-  'bg-[#78beff]',
+  'bg-[var(--color-border-glass)]',
+  'bg-[rgb(var(--phosphor)/0.3)]',
+  'bg-[rgb(var(--phosphor)/0.5)]',
+  'bg-[rgb(var(--phosphor)/0.75)]',
+  'bg-[rgb(var(--phosphor))]',
 ] as const
 
 export default function ContributionGraph({

@@ -20,6 +20,7 @@
 
   /* Colors */
   --color-bg: #0b0b0b;
+  --color-header-bg: rgba(11, 11, 11, 0.78);
   --color-surface: #111111;
   --color-surface-card: #ffffff0d;
   --color-surface-input: #0e0e0e;
@@ -165,6 +166,184 @@
   --radius: 14px;
   --hairline: 1px solid var(--color-border-glass);
   --dock-clearance: calc(112px + env(safe-area-inset-bottom));
+}
+
+/* ---- Portfolio Themes (selected via ThemeSwitcher in SiteHeader) ---- */
+:root[data-theme="emerald"] {
+  --phosphor: 52 211 153;
+  --color-bg: #070b09;
+  --color-header-bg: rgba(7, 11, 9, 0.8);
+  --color-surface: #0e1512;
+  --color-surface-input: #0a100d;
+  --color-surface-dock-top: #131d19;
+  --color-surface-dock-bottom: #0c1310;
+  --color-surface-raised-top: #16221d;
+  --color-surface-raised-bottom: #0f1814;
+  --color-surface-testimonial: #0e1512;
+  --color-surface-modal: #0e1512;
+  --color-surface-close: #131d19;
+  --color-accent: #34d399;
+  --color-accent-secondary: #10b981;
+  --color-phosphor-90: #34d399e6;
+  --color-phosphor-85: #34d399d9;
+  --color-phosphor-70: #34d399b3;
+  --color-phosphor-55: #34d3998c;
+  --color-phosphor-50: #34d39980;
+  --color-phosphor-40: #34d39966;
+  --color-phosphor-30: #34d3994d;
+  --color-phosphor-22: #34d39938;
+  --color-phosphor-16: #34d39928;
+  --color-phosphor-outline: #34d39933;
+  --glow-filter: drop-shadow(0 0 4.9px rgb(52 211 153 / 0.7)) drop-shadow(0 0 7px rgb(16 185 129 / 0.54));
+  --glow-shadow: 0 0 18px rgb(52 211 153 / 0.28), 0 0 2px rgb(52 211 153 / 0.6);
+}
+
+:root[data-theme="violet"] {
+  --phosphor: 167 139 250;
+  --color-bg: #090910;
+  --color-header-bg: rgba(9, 9, 16, 0.8);
+  --color-surface: #12121e;
+  --color-surface-input: #0e0e18;
+  --color-surface-dock-top: #181828;
+  --color-surface-dock-bottom: #11111d;
+  --color-surface-raised-top: #1d1d30;
+  --color-surface-raised-bottom: #141422;
+  --color-surface-testimonial: #12121e;
+  --color-surface-modal: #12121e;
+  --color-surface-close: #181828;
+  --color-accent: #a78bfa;
+  --color-accent-secondary: #6366f1;
+  --color-phosphor-90: #a78bfae6;
+  --color-phosphor-85: #a78bfad9;
+  --color-phosphor-70: #a78bfab3;
+  --color-phosphor-55: #a78bfa8c;
+  --color-phosphor-50: #a78bfa80;
+  --color-phosphor-40: #a78bfa66;
+  --color-phosphor-30: #a78bfa4d;
+  --color-phosphor-22: #a78bfa38;
+  --color-phosphor-16: #a78bfa28;
+  --color-phosphor-outline: #a78bfa33;
+  --glow-filter: drop-shadow(0 0 4.9px rgb(167 139 250 / 0.7)) drop-shadow(0 0 7px rgb(99 102 241 / 0.54));
+  --glow-shadow: 0 0 18px rgb(167 139 250 / 0.28), 0 0 2px rgb(167 139 250 / 0.6);
+}
+
+:root[data-theme="amber"] {
+  --phosphor: 245 158 11;
+  --color-bg: #0c0a09;
+  --color-header-bg: rgba(12, 10, 9, 0.8);
+  --color-surface: #161311;
+  --color-surface-input: #110e0d;
+  --color-surface-dock-top: #1f1a17;
+  --color-surface-dock-bottom: #14110f;
+  --color-surface-raised-top: #241e1a;
+  --color-surface-raised-bottom: #181412;
+  --color-surface-testimonial: #161311;
+  --color-surface-modal: #161311;
+  --color-surface-close: #1f1a17;
+  --color-accent: #f59e0b;
+  --color-accent-secondary: #fbbf24;
+  --color-phosphor-90: #f59e0be6;
+  --color-phosphor-85: #f59e0bd9;
+  --color-phosphor-70: #f59e0bb3;
+  --color-phosphor-55: #f59e0b8c;
+  --color-phosphor-50: #f59e0b80;
+  --color-phosphor-40: #f59e0b66;
+  --color-phosphor-30: #f59e0b4d;
+  --color-phosphor-22: #f59e0b38;
+  --color-phosphor-16: #f59e0b28;
+  --color-phosphor-outline: #f59e0b33;
+  --glow-filter: drop-shadow(0 0 4.9px rgb(245 158 11 / 0.7)) drop-shadow(0 0 7px rgb(251 191 36 / 0.54));
+  --glow-shadow: 0 0 18px rgb(245 158 11 / 0.28), 0 0 2px rgb(245 158 11 / 0.6);
+}
+
+:root[data-theme="teal"] {
+  --phosphor: 45 212 191;
+  --color-bg: #060d14;
+  --color-header-bg: rgba(6, 13, 20, 0.8);
+  --color-surface: #0d1824;
+  --color-surface-input: #09121c;
+  --color-surface-dock-top: #122130;
+  --color-surface-dock-bottom: #0b1520;
+  --color-surface-raised-top: #16283b;
+  --color-surface-raised-bottom: #0f1c2a;
+  --color-surface-testimonial: #0d1824;
+  --color-surface-modal: #0d1824;
+  --color-surface-close: #122130;
+  --color-accent: #2dd4bf;
+  --color-accent-secondary: #06b6d4;
+  --color-phosphor-90: #2dd4bfe6;
+  --color-phosphor-85: #2dd4bfd9;
+  --color-phosphor-70: #2dd4bfb3;
+  --color-phosphor-55: #2dd4bf8c;
+  --color-phosphor-50: #2dd4bf80;
+  --color-phosphor-40: #2dd4bf66;
+  --color-phosphor-30: #2dd4bf4d;
+  --color-phosphor-22: #2dd4bf38;
+  --color-phosphor-16: #2dd4bf28;
+  --color-phosphor-outline: #2dd4bf33;
+  --glow-filter: drop-shadow(0 0 4.9px rgb(45 212 191 / 0.7)) drop-shadow(0 0 7px rgb(6 182 212 / 0.54));
+  --glow-shadow: 0 0 18px rgb(45 212 191 / 0.28), 0 0 2px rgb(45 212 191 / 0.6);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --phosphor: 37 99 235;
+  --color-bg: #f8f7f4;
+  --color-header-bg: rgba(248, 247, 244, 0.85);
+  --color-surface: #ffffff;
+  --color-surface-card: rgba(17, 17, 17, 0.035);
+  --color-surface-input: #ffffff;
+  --color-border-subtle: rgba(17, 17, 17, 0.12);
+  --color-text-primary: #111111;
+  --color-text-secondary: #262626;
+  --color-text-soft: #3a3a3a;
+  --color-text-body: #4b4b4b;
+  --color-text-muted: #5e5e5e;
+  --color-text-dim: #737373;
+  --color-text-placeholder: #737373;
+  --color-text-assistant: #3f3f46;
+  --color-accent: #2563eb;
+  --color-accent-secondary: #1d4ed8;
+  --color-surface-dock-top: #ffffff;
+  --color-surface-dock-bottom: #f3f2ee;
+  --color-surface-raised-top: #ffffff;
+  --color-surface-raised-bottom: #f3f2ee;
+  --color-surface-testimonial: #ffffff;
+  --color-surface-modal: #ffffff;
+  --color-surface-close: #f3f2ee;
+  --color-backdrop-modal: rgba(17, 17, 17, 0.45);
+  --color-border-glass: rgba(17, 17, 17, 0.11);
+  --color-border-glass-strong: rgba(17, 17, 17, 0.16);
+  --color-border-glass-faint: rgba(17, 17, 17, 0.06);
+  --color-border-glass-subtle: rgba(17, 17, 17, 0.05);
+  --color-border-glass-mid: rgba(17, 17, 17, 0.18);
+  --color-border-glass-hover: rgba(17, 17, 17, 0.24);
+  --color-border-soft: rgba(17, 17, 17, 0.1);
+  --color-border-inset: rgba(17, 17, 17, 0.08);
+  --color-border-hover: rgba(17, 17, 17, 0.24);
+  --color-border-faint: rgba(17, 17, 17, 0.09);
+  --color-inset-highlight: rgba(255, 255, 255, 0.8);
+  --color-shadow: rgba(0, 0, 0, 0.12);
+  --color-shadow-panel: rgba(0, 0, 0, 0.1);
+  --color-shadow-modal: rgba(0, 0, 0, 0.24);
+  --color-shadow-soft: rgba(0, 0, 0, 0.08);
+  --color-shadow-deep: rgba(0, 0, 0, 0.16);
+  --color-shadow-strong: rgba(0, 0, 0, 0.14);
+  --color-shadow-light: rgba(0, 0, 0, 0.06);
+  --color-status-success: #16a34a;
+  --color-status-error: #dc2626;
+  --color-phosphor-90: #2563ebe6;
+  --color-phosphor-85: #2563ebd9;
+  --color-phosphor-70: #2563ebb3;
+  --color-phosphor-55: #2563eb8c;
+  --color-phosphor-50: #2563eb80;
+  --color-phosphor-40: #2563eb66;
+  --color-phosphor-30: #2563eb4d;
+  --color-phosphor-22: #2563eb38;
+  --color-phosphor-16: #2563eb28;
+  --color-phosphor-outline: #2563eb33;
+  --glow-filter: drop-shadow(0 0 4.9px rgb(37 99 235 / 0.35)) drop-shadow(0 0 7px rgb(29 78 216 / 0.25));
+  --glow-shadow: 0 0 18px rgb(37 99 235 / 0.2), 0 0 2px rgb(37 99 235 / 0.45);
 }
 
 /* Lets the hero moon's bottom cut-out animate during the opening sequence. */

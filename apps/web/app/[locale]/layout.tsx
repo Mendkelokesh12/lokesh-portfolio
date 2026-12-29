@@ -39,10 +39,10 @@ const publicSans = localFont({
   preload: true,
 })
 
-// First visit of the session: hide the hero until the pixel-fill intro hands off.
-// Runs before paint; skipped for reduced motion, returning navigation and storage errors.
+// First visit of the session: hide the hero until the pixel-fill intro hands off,
+// and restore any saved portfolio theme before first paint (no flash).
 const INTRO_GATE_SCRIPT =
-  "try{if(!sessionStorage.getItem('lunar-intro-seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&location.pathname.replace(/\\/$/,'').replace(/^\\/fr$/,'')==='')document.documentElement.classList.add('lunar-intro')}catch(e){}"
+  "try{var t=localStorage.getItem('portfolio-theme');if(t&&t!=='blue'&&/^(emerald|violet|amber|teal|light)$/.test(t))document.documentElement.setAttribute('data-theme',t);if(!sessionStorage.getItem('lunar-intro-seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&location.pathname.replace(/\\/$/,'').replace(/^\\/fr$/,'')==='')document.documentElement.classList.add('lunar-intro')}catch(e){}"
 
 const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || ''
 const bingVerification = process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION || ''

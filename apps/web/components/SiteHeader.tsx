@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import type { Locale } from '@portfolio/shared'
+import ThemeSwitcher from '@/components/ThemeSwitcher'
 
 const NAV = [
   { path: '/', en: 'Home', fr: 'Accueil' },
@@ -28,7 +29,7 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
   }))
 
   return (
-    <header className="sticky top-0 z-40 [border-bottom:var(--hairline)] bg-[rgba(11,11,11,0.78)] backdrop-blur-[14px]">
+    <header className="sticky top-0 z-40 [border-bottom:var(--hairline)] bg-(--color-header-bg) backdrop-blur-[14px]">
       <div className="flex items-center justify-between gap-3 w-full max-w-(--page-max) mx-auto py-2 px-(--gutter)">
         <Link
           href={locale === 'fr' ? '/fr' : '/'}
@@ -66,13 +67,14 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
           <a
             href="/Lokesh-Mendake-Resume.pdf"
             download="Lokesh-Mendake-Resume.pdf"
-            className="inline-flex items-center gap-1.5 min-h-[34px] px-3 rounded-[999px] border border-solid border-phosphor-outline bg-[#78beff0d] text-accent [font:500_12px_var(--font-geist-mono)] whitespace-nowrap no-underline transition-[border-color,background-color,transform] duration-(--duration-quick) ease-out hover:border-phosphor-50 hover:bg-[#78beff1f] active:scale-(--scale-press)"
+            className="inline-flex items-center gap-1.5 min-h-[34px] px-3 rounded-[999px] border border-solid border-phosphor-outline bg-[rgb(var(--phosphor)/0.07)] text-accent [font:500_12px_var(--font-geist-mono)] whitespace-nowrap no-underline transition-[border-color,background-color,transform] duration-(--duration-quick) ease-out hover:border-phosphor-50 hover:bg-[rgb(var(--phosphor)/0.14)] active:scale-(--scale-press)"
           >
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
             </svg>
             {locale === 'fr' ? 'CV' : 'Resume'}
           </a>
+          <ThemeSwitcher locale={locale} />
           <a
             className={ICON_LINK}
             href="https://github.com/Mendkelokesh12"
