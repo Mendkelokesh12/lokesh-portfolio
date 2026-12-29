@@ -588,7 +588,7 @@ export default function HomeView({ locale }: { locale: Locale }) {
               </a>
               <Link
                 href={`${base}/audit`}
-                className="btn bg-[rgba(11,11,11,0.7)] [text-shadow:none]"
+                className="btn bg-(--color-header-bg) [text-shadow:none]"
                 data-magnetic
               >
                 <span aria-hidden="true">&lt;/&gt;</span> {meta.auditCta}

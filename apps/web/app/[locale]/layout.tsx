@@ -4,6 +4,7 @@ import type { Metadata, Viewport } from 'next'
 import localFont from 'next/font/local'
 import { notFound } from 'next/navigation'
 import type { ReactNode } from 'react'
+import AmbientBackground from '@/components/AmbientBackground'
 import MotionProvider from '@/components/MotionProvider'
 import { isLocale, LOCALES } from '@/lib/pageSeo'
 
@@ -42,7 +43,7 @@ const publicSans = localFont({
 // First visit of the session: hide the hero until the pixel-fill intro hands off,
 // and restore any saved portfolio theme before first paint (no flash).
 const INTRO_GATE_SCRIPT =
-  "try{var t=localStorage.getItem('portfolio-theme');if(t&&t!=='blue'&&/^(emerald|violet|amber|teal|light)$/.test(t))document.documentElement.setAttribute('data-theme',t);if(!sessionStorage.getItem('lunar-intro-seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&location.pathname.replace(/\\/$/,'').replace(/^\\/fr$/,'')==='')document.documentElement.classList.add('lunar-intro')}catch(e){}"
+  "try{var t=localStorage.getItem('portfolio-theme');if(t&&t!=='blue'&&/^(emerald|violet|teal)$/.test(t))document.documentElement.setAttribute('data-theme',t);if(!sessionStorage.getItem('lunar-intro-seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&location.pathname.replace(/\\/$/,'').replace(/^\\/fr$/,'')==='')document.documentElement.classList.add('lunar-intro')}catch(e){}"
 
 const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || ''
 const bingVerification = process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION || ''
@@ -87,7 +88,10 @@ export default async function LocaleLayout({
         <script id="lunar-intro-gate" dangerouslySetInnerHTML={{ __html: INTRO_GATE_SCRIPT }} />
       </head>
       <body>
-        <MotionProvider>{children}</MotionProvider>
+        <AmbientBackground />
+        <div className="relative z-[1]">
+          <MotionProvider>{children}</MotionProvider>
+        </div>
         <Analytics />
       </body>
     </html>

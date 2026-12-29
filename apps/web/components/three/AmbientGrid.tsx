@@ -12,14 +12,32 @@ export default function AmbientGrid() {
     return createStage(el, ({ THREE, scene, camera }) => {
       camera.position.set(0, 0.6, 6)
 
+      const readThemeColors = () => {
+        const cs = getComputedStyle(document.documentElement)
+        return {
+          accent: cs.getPropertyValue('--color-accent').trim() || '#78beff',
+          bg: cs.getPropertyValue('--color-bg').trim() || '#0b0b0b',
+        }
+      }
+      const initial = readThemeColors()
+
       const lines: number[] = []
       for (let x = -14; x <= 14; x += 1) lines.push(x, -1.6, -16, x, -1.6, 4)
       for (let z = -16; z <= 4; z += 1) lines.push(-14, -1.6, z, 14, -1.6, z)
       const gridGeo = new THREE.BufferGeometry()
       gridGeo.setAttribute('position', new THREE.Float32BufferAttribute(lines, 3))
-      const grid = new THREE.LineSegments(gridGeo, new THREE.LineBasicMaterial({ color: '#78beff', transparent: true, opacity: 0.14 }))
+      const gridMat = new THREE.LineBasicMaterial({ color: initial.accent, transparent: true, opacity: 0.14 })
+      const grid = new THREE.LineSegments(gridGeo, gridMat)
       scene.add(grid)
-      scene.fog = new THREE.Fog('#0b0b0b', 4, 17)
+      const fog = new THREE.Fog(initial.bg, 4, 17)
+      scene.fog = fog
+
+      const themeObs = new MutationObserver(() => {
+        const next = readThemeColors()
+        gridMat.color.set(next.accent)
+        fog.color.set(next.bg)
+      })
+      themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
 
       const dust: number[] = []
       for (let i = 0; i < 260; i++) {
@@ -38,6 +56,9 @@ export default function AmbientGrid() {
           motes.position.y = Math.sin(time * 0.25) * 0.12
           motes.rotation.y = Math.sin(time * 0.08) * 0.08
           camera.position.x = pointer.x * 0.25
+        },
+        dispose: () => {
+          themeObs.disconnect()
         },
       }
     }, { fov: 50 })

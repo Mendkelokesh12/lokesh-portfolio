@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Locale } from '@portfolio/shared'
 
-export type ThemeId = 'blue' | 'emerald' | 'violet' | 'amber' | 'teal' | 'light'
+export type ThemeId = 'blue' | 'emerald' | 'violet' | 'teal'
 
 interface ThemeOption {
   id: ThemeId
@@ -17,9 +17,7 @@ export const PORTFOLIO_THEMES: readonly ThemeOption[] = [
   { id: 'blue', label: 'Lunar Blue', mood: { en: 'Default', fr: 'Défaut' }, bg: '#0b0b0b', accent: '#78beff' },
   { id: 'emerald', label: 'Emerald Neural', mood: { en: 'AI Lab', fr: 'Lab IA' }, bg: '#070b09', accent: '#34d399' },
   { id: 'violet', label: 'Midnight Violet', mood: { en: 'Sleek', fr: 'Épuré' }, bg: '#090910', accent: '#a78bfa' },
-  { id: 'amber', label: 'Obsidian Gold', mood: { en: 'Editorial', fr: 'Éditorial' }, bg: '#0c0a09', accent: '#f59e0b' },
   { id: 'teal', label: 'Cyber Teal', mood: { en: 'Cloud', fr: 'Cloud' }, bg: '#060d14', accent: '#2dd4bf' },
-  { id: 'light', label: 'Editorial Light', mood: { en: 'Daylight', fr: 'Clair' }, bg: '#f8f7f4', accent: '#2563eb' },
 ] as const
 
 const STORAGE_KEY = 'portfolio-theme'

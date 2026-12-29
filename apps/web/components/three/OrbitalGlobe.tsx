@@ -28,9 +28,20 @@ export default function OrbitalGlobe() {
         return [r * Math.cos(la) * Math.sin(lo), r * Math.sin(la), r * Math.cos(la) * Math.cos(lo)]
       }
 
+      const readThemeColors = () => {
+        const cs = getComputedStyle(document.documentElement)
+        return {
+          accent: cs.getPropertyValue('--color-accent').trim() || '#78beff',
+          secondary: cs.getPropertyValue('--color-accent-secondary').trim() || '#4696ff',
+          bg: cs.getPropertyValue('--color-bg').trim() || '#0b0b0b',
+        }
+      }
+      const initial = readThemeColors()
+
       const land: number[] = []
       for (let i = 0; i < LAND_DOTS.length; i += 2) land.push(...toXyz(LAND_DOTS[i] / 10, LAND_DOTS[i + 1] / 10, R))
-      globe.add(points(land, '#78beff', 0.022, 0.85))
+      const landPoints = points(land, initial.accent, 0.022, 0.85)
+      globe.add(landPoints)
 
       // Faint ocean halftone, evenly spread on a Fibonacci sphere.
       const sea: number[] = []
@@ -44,10 +55,8 @@ export default function OrbitalGlobe() {
       globe.add(points(sea, '#c8cdd4', 0.012, 0.22))
 
       // Dark core hides the far side so the continents read clearly.
-      globe.add(new THREE.Mesh(
-        new THREE.SphereGeometry(R * 0.985, 48, 32),
-        new THREE.MeshBasicMaterial({ color: '#0b0b0b', transparent: true, opacity: 0.88 }),
-      ))
+      const coreMat = new THREE.MeshBasicMaterial({ color: initial.bg, transparent: true, opacity: 0.88 })
+      globe.add(new THREE.Mesh(new THREE.SphereGeometry(R * 0.985, 48, 32), coreMat))
 
       // Nagpur marker.
       globe.add(points(toXyz(21.15, 79.09, R * 1.01), '#fafafa', 0.09, 1))
@@ -60,11 +69,22 @@ export default function OrbitalGlobe() {
       const ringGeo = new THREE.BufferGeometry()
       ringGeo.setAttribute('position', new THREE.Float32BufferAttribute(ring, 3))
       const orbit = new THREE.Group()
-      orbit.add(new THREE.Line(ringGeo, new THREE.LineBasicMaterial({ color: '#4696ff', transparent: true, opacity: 0.4 })))
-      const satellite = points([R * 1.45, 0, 0], '#78beff', 0.08, 1)
+      const ringMat = new THREE.LineBasicMaterial({ color: initial.secondary, transparent: true, opacity: 0.45 })
+      orbit.add(new THREE.Line(ringGeo, ringMat))
+      const satellite = points([R * 1.45, 0, 0], initial.accent, 0.08, 1)
       orbit.add(satellite)
       orbit.rotation.set(0.28, 0, -0.14)
       world.add(orbit)
+
+      const syncTheme = () => {
+        const next = readThemeColors()
+        landPoints.material.color.set(next.accent)
+        satellite.material.color.set(next.accent)
+        ringMat.color.set(next.secondary)
+        coreMat.color.set(next.bg)
+      }
+      const themeObs = new MutationObserver(syncTheme)
+      themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
 
       const start = (-79.09 * Math.PI) / 180 // Nagpur faces the camera first.
       return {
@@ -76,6 +96,9 @@ export default function OrbitalGlobe() {
         },
         resize: (w, h) => {
           camera.position.z = w / h < 0.9 ? 10.5 : 7.4
+        },
+        dispose: () => {
+          themeObs.disconnect()
         },
       }
     }, { fov: 40, z: 7.4 })

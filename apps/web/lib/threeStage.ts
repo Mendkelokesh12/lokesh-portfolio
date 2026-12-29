@@ -15,6 +15,7 @@ export interface StageContext {
 export interface StageHandlers {
   frame?: (f: StageFrame) => void
   resize?: (width: number, height: number) => void
+  dispose?: () => void
 }
 
 /**
@@ -111,6 +112,7 @@ export function createStage(
 
     teardown = () => {
       stop()
+      handlers.dispose?.()
       ro.disconnect()
       io.disconnect()
       document.removeEventListener('visibilitychange', sync)

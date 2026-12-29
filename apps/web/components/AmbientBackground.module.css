@@ -1,0 +1,90 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  --bg-mx: 50%;
+  --bg-my: 24%;
+  --bg-spot-opacity: 0;
+}
+
+/* Layer 1: Ambient theme-tinted aurora washes */
+.aurora {
+  position: absolute;
+  inset: -12%;
+  background:
+    radial-gradient(620px 460px at 82% 14%, rgb(var(--phosphor) / 0.16), transparent 65%),
+    radial-gradient(560px 440px at 14% 78%, rgb(var(--phosphor) / 0.11), transparent 68%),
+    radial-gradient(900px 360px at 50% -6%, rgb(var(--phosphor) / 0.1), transparent 72%);
+  filter: blur(28px);
+  animation: aurora-drift 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes aurora-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-2.5%, 1.8%, 0) scale(1.04);
+  }
+  100% {
+    transform: translate3d(2%, -1.5%, 0) scale(1.02);
+  }
+}
+
+/* Layer 2: Subtle 24px dot matrix faded softly toward edges */
+.dots {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.085) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 35%, transparent 100%);
+  opacity: 0.7;
+}
+
+/* Layer 3: Interactive cursor spotlight revealing a fine 32px engineering grid */
+.spotlightGrid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgb(var(--phosphor) / 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(var(--phosphor) / 0.22) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(280px circle at var(--bg-mx) var(--bg-my), #000 0%, transparent 72%);
+  -webkit-mask-image: radial-gradient(280px circle at var(--bg-mx) var(--bg-my), #000 0%, transparent 72%);
+  opacity: var(--bg-spot-opacity);
+  transition: opacity 280ms ease-out;
+}
+
+/* Layer 4: Soft theme-colored halo following cursor */
+.spotlightGlow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    360px circle at var(--bg-mx) var(--bg-my),
+    rgb(var(--phosphor) / 0.11),
+    transparent 68%
+  );
+  opacity: var(--bg-spot-opacity);
+  transition: opacity 280ms ease-out;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .spotlightGrid,
+  .spotlightGlow {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora {
+    animation: none;
+  }
+  .spotlightGrid,
+  .spotlightGlow {
+    display: none;
+  }
+}
