@@ -684,9 +684,10 @@
     transform: scale(var(--scale-press));
   }
 
-  /* Page enter transition (app/[locale]/template.tsx). */
+  /* Page enter transition (app/[locale]/template.tsx). Opacity-only so fixed descendants
+     like SiteDock stay anchored to the viewport instead of a transform containing block. */
   .t-page {
-    animation: t-page-enter var(--duration-enter) var(--ease-out) both;
+    animation: t-page-enter var(--duration-enter) var(--ease-out) backwards;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -750,11 +751,9 @@
 @keyframes t-page-enter {
   from {
     opacity: 0;
-    transform: translateY(8px);
   }
   to {
     opacity: 1;
-    transform: none;
   }
 }
 

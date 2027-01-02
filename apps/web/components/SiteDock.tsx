@@ -305,6 +305,8 @@ export default function SiteDock({ locale, activeTab, intro = false }: SiteDockP
       if (askOpenRef.current) {
         if (question) {
           void submitQuestionRef.current(question)
+        } else {
+          inputRef.current?.focus({ preventScroll: true })
         }
         return
       }

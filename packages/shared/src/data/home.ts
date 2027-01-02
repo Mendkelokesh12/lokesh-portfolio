@@ -8,6 +8,7 @@ export const HOME_META = {
     intro:
       'I build fast, scalable web applications and digital products for startups and modern teams. B.Tech graduate in Artificial Intelligence & Data Science in Nagpur, available for freelance projects.',
     bookCall: 'Explore work',
+    askCta: 'Ask AI',
     auditCta: 'Web / code audit',
     availability: 'Nagpur, Maharashtra, India · 2026 – Present',
     clientsTitle: 'Projects & clients',
@@ -20,6 +21,7 @@ export const HOME_META = {
     intro:
       'Je conçois des applications web rapides et évolutives ainsi que des produits numériques pour les startups et les équipes modernes. Diplômé B.Tech en IA & Data Science à Nagpur, disponible en freelance.',
     bookCall: 'Voir les projets',
+    askCta: 'Demander à l’IA',
     auditCta: 'Audit web / code',
     availability: 'Nagpur, Maharashtra, Inde · 2026 – Présent',
     clientsTitle: 'Projets & clients',

@@ -1,33 +1,13 @@
 'use client'
 
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
 import type { Locale } from '@portfolio/shared'
 import ThemeSwitcher from '@/components/ThemeSwitcher'
-
-const NAV = [
-  { path: '/', en: 'Home', fr: 'Accueil' },
-  { path: '/work', en: 'Work', fr: 'Projets' },
-  { path: '/services', en: 'Services', fr: 'Services' },
-  { path: '/about', en: 'About', fr: 'À propos' },
-  { path: '/writings', en: 'Writings', fr: 'Carnet' },
-  { path: '/audit', en: 'Contact', fr: 'Contact' },
-] as const
 
 const ICON_LINK =
   'grid place-items-center w-[36px] h-[36px] [border:var(--hairline)] rounded-[8px] text-text-secondary hover:border-phosphor-50 hover:text-accent [@media(max-width:620px)]:hidden'
 
 export default function SiteHeader({ locale }: { locale: Locale }) {
-  const pathname = usePathname() || '/'
-  const enPath = pathname.replace(/^\/(?:en|fr)(?=\/|$)/, '') || '/'
-
-  const links = NAV.map((item) => ({
-    path: item.path,
-    label: item[locale],
-    to: locale === 'fr' ? (item.path === '/' ? '/fr' : `/fr${item.path}`) : item.path,
-    current: item.path === '/' ? enPath === '/' : enPath === item.path || enPath.startsWith(`${item.path}/`),
-  }))
-
   return (
     <header className="sticky top-0 z-40 [border-bottom:var(--hairline)] bg-(--color-header-bg) backdrop-blur-[14px]">
       <div className="flex items-center justify-between gap-3 w-full max-w-(--page-max) mx-auto py-2 px-(--gutter)">
@@ -37,25 +17,6 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
         >
           Lokesh Mendake<span className="text-text-muted [font:400_12px_var(--font-geist-mono)] [@media(max-width:620px)]:hidden">@lokeshnix</span>
         </Link>
-        <nav
-          className="flex self-stretch gap-1 [@media(max-width:1040px)]:hidden"
-          aria-label={locale === 'fr' ? 'Navigation principale' : 'Primary'}
-        >
-          {links.map((link) => (
-            <Link
-              key={link.path}
-              href={link.to}
-              className={`relative flex items-center px-3 text-[14px] no-underline [transition:color_var(--duration-quick)_var(--ease-out)] after:content-[''] after:absolute after:right-3 after:bottom-[-9px] after:left-3 after:h-[2px] after:bg-accent after:[transition:transform_var(--duration-fast)_var(--ease-out)] ${
-                link.current
-                  ? 'is-current text-accent after:[transform:scaleX(1)]'
-                  : 'text-text-muted hover:text-text-primary after:[transform:scaleX(0)]'
-              }`}
-              aria-current={link.current ? 'page' : undefined}
-            >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
         <div className="flex items-center gap-3">
           <Link
             href={locale === 'fr' ? '/fr/audit' : '/audit'}

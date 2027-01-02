@@ -58,8 +58,62 @@ export default function OrbitalGlobe() {
       const coreMat = new THREE.MeshBasicMaterial({ color: initial.bg, transparent: true, opacity: 0.88 })
       globe.add(new THREE.Mesh(new THREE.SphereGeometry(R * 0.985, 48, 32), coreMat))
 
-      // Nagpur marker.
-      globe.add(points(toXyz(21.15, 79.09, R * 1.01), '#fafafa', 0.09, 1))
+      // Nagpur marker: bright core, soft radial glow, static ring, and pulsing radar beacon.
+      const nagpurPos = toXyz(21.1458, 79.0882, R * 1.015)
+      const nagpurVec = new THREE.Vector3(nagpurPos[0], nagpurPos[1], nagpurPos[2])
+      const nagpurNormal = nagpurVec.clone().normalize()
+
+      const glowCanvas = document.createElement('canvas')
+      glowCanvas.width = 64
+      glowCanvas.height = 64
+      const gctx = glowCanvas.getContext('2d')
+      if (gctx) {
+        const grad = gctx.createRadialGradient(32, 32, 2, 32, 32, 32)
+        grad.addColorStop(0, 'rgba(255, 255, 255, 1)')
+        grad.addColorStop(0.32, 'rgba(255, 255, 255, 0.7)')
+        grad.addColorStop(1, 'rgba(255, 255, 255, 0)')
+        gctx.fillStyle = grad
+        gctx.fillRect(0, 0, 64, 64)
+      }
+      const glowTex = new THREE.CanvasTexture(glowCanvas)
+      const glowMat = new THREE.SpriteMaterial({
+        map: glowTex,
+        color: initial.accent,
+        transparent: true,
+        opacity: 0.95,
+        depthWrite: false,
+      })
+      const nagpurGlow = new THREE.Sprite(glowMat)
+      nagpurGlow.position.copy(nagpurVec)
+      nagpurGlow.scale.set(0.42, 0.42, 1)
+      globe.add(nagpurGlow)
+
+      const nagpurCore = points(toXyz(21.1458, 79.0882, R * 1.022), '#ffffff', 0.11, 1)
+      globe.add(nagpurCore)
+
+      const staticRingMat = new THREE.MeshBasicMaterial({
+        color: initial.accent,
+        side: THREE.DoubleSide,
+        transparent: true,
+        opacity: 0.85,
+        depthWrite: false,
+      })
+      const staticRing = new THREE.Mesh(new THREE.RingGeometry(0.065, 0.09, 40), staticRingMat)
+      staticRing.position.copy(nagpurNormal.clone().multiplyScalar(R * 1.018))
+      staticRing.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), nagpurNormal)
+      globe.add(staticRing)
+
+      const pulseRingMat = new THREE.MeshBasicMaterial({
+        color: initial.accent,
+        side: THREE.DoubleSide,
+        transparent: true,
+        opacity: 0.8,
+        depthWrite: false,
+      })
+      const pulseRing = new THREE.Mesh(new THREE.RingGeometry(0.075, 0.105, 40), pulseRingMat)
+      pulseRing.position.copy(nagpurNormal.clone().multiplyScalar(R * 1.02))
+      pulseRing.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), nagpurNormal)
+      globe.add(pulseRing)
 
       const ring: number[] = []
       for (let i = 0; i <= 160; i++) {
@@ -82,23 +136,37 @@ export default function OrbitalGlobe() {
         satellite.material.color.set(next.accent)
         ringMat.color.set(next.secondary)
         coreMat.color.set(next.bg)
+        glowMat.color.set(next.accent)
+        staticRingMat.color.set(next.accent)
+        pulseRingMat.color.set(next.accent)
       }
       const themeObs = new MutationObserver(syncTheme)
       themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
 
-      const start = (-79.09 * Math.PI) / 180 // Nagpur faces the camera first.
+      const start = (-79.0882 * Math.PI) / 180 // Nagpur faces the camera first.
       return {
         frame: ({ time, pointer }) => {
-          globe.rotation.y = start + time * 0.05
+          globe.rotation.y = start + time * 0.045
           satellite.rotation.y = -time * 0.35
-          world.rotation.x = 0.22 + pointer.y * 0.08
+          world.rotation.x = 0.28 + pointer.y * 0.08
           world.rotation.y = pointer.x * 0.12
+
+          const pulse = (time * 0.55) % 1
+          const scale = 1 + pulse * 2.8
+          pulseRing.scale.set(scale, scale, 1)
+          pulseRingMat.opacity = (1 - pulse) * 0.85
+
+          const glowPulse = 0.38 + Math.sin(time * 2.6) * 0.06
+          nagpurGlow.scale.set(glowPulse, glowPulse, 1)
         },
         resize: (w, h) => {
-          camera.position.z = w / h < 0.9 ? 10.5 : 7.4
+          const aspect = Math.max(0.55, w / h)
+          camera.position.z = Math.max(6.8, 7.6 / aspect)
         },
         dispose: () => {
           themeObs.disconnect()
+          glowTex.dispose()
+          glowMat.dispose()
         },
       }
     }, { fov: 40, z: 7.4 })

@@ -11,7 +11,7 @@ import {
   type Locale,
   type MosaicCell,
 } from '@portfolio/shared'
-import ClientOnly from '@/components/ClientOnly'
+import HeroGlobeCard from '@/components/HeroGlobeCard'
 import LunarIntro from '@/components/LunarIntro'
 import ProjectActionLinks from '@/components/ProjectActionLinks'
 import ProjectCards from '@/components/ProjectCards'
@@ -20,7 +20,6 @@ import SkillsSection from '@/components/SkillsSection'
 import SiteDock from '@/components/SiteDock'
 import SiteFooter from '@/components/SiteFooter'
 import SiteHeader from '@/components/SiteHeader'
-import OrbitalGlobe from '@/components/three/OrbitalGlobe'
 import WritingsIndex from '@/components/WritingsIndex'
 import {
   INTRO_STORAGE_KEY,
@@ -74,7 +73,6 @@ export default function HomeView({ locale }: { locale: Locale }) {
 
   const rootRef = useRef<HTMLDivElement>(null)
   const nameRef = useRef<HTMLSpanElement>(null)
-  const copyRef = useRef<HTMLDivElement>(null)
 
   const [showIntro, setShowIntro] = useState(false)
   const [dockIntro, setDockIntro] = useState(false)
@@ -288,6 +286,10 @@ export default function HomeView({ locale }: { locale: Locale }) {
     scrollToTarget('#works')
   }
 
+  function openAskAi() {
+    window.dispatchEvent(new CustomEvent('portfolio:ask', { detail: { question: '' } }))
+  }
+
   // Initial deep link (?work=<slug>), popstate sync, and LunarIntro gate
   useEffect(() => {
     const initialSlug = readWorkSlugFromLocation()
@@ -404,62 +406,12 @@ export default function HomeView({ locale }: { locale: Locale }) {
     return () => window.removeEventListener('keydown', onKey)
   }, [activeStudy, focusedTile, closeFocus, closeWork])
 
-  // Scroll reveals, hero scroll depth, mosaic IntersectionObserver, pointer spotlight
+  // Scroll reveals, mosaic IntersectionObserver, pointer spotlight
   useEffect(() => {
     const root = rootRef.current
     if (!root || prefersReducedMotion()) return
 
     const cleanups: Array<() => void> = [mountReveals(root)]
-
-    // 2. Subtle scroll depth perturbation on hero copy while hero is in viewport
-    const heroEl = root.querySelector<HTMLElement>('.nh-hero')
-    const copyEl = copyRef.current
-    if (heroEl && copyEl) {
-      let heroVisible = true
-      let scrollRaf = 0
-      const applyDepth = (y: number, op: number) => {
-        if (y === 0 && op === 1) {
-          copyEl.style.removeProperty('transform')
-          copyEl.style.removeProperty('opacity')
-        } else {
-          copyEl.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0)`
-          copyEl.style.opacity = op.toFixed(3)
-        }
-      }
-      const updateScrollDepth = () => {
-        scrollRaf = 0
-        if (!heroVisible && window.scrollY > heroEl.offsetHeight) {
-          applyDepth(-26, 0.35)
-          return
-        }
-        const h = heroEl.offsetHeight || 1
-        const p = Math.min(1, Math.max(0, window.scrollY / h))
-        applyDepth(-26 * p, 1 - 0.65 * p)
-      }
-      const onScroll = () => {
-        if (heroVisible && !scrollRaf) {
-          scrollRaf = requestAnimationFrame(updateScrollDepth)
-        }
-      }
-      window.addEventListener('scroll', onScroll, { passive: true })
-      cleanups.push(() => {
-        window.removeEventListener('scroll', onScroll)
-        if (scrollRaf) cancelAnimationFrame(scrollRaf)
-        copyEl.style.removeProperty('transform')
-        copyEl.style.removeProperty('opacity')
-      })
-      if ('IntersectionObserver' in window) {
-        const heroObs = new IntersectionObserver(
-          ([entry]) => {
-            heroVisible = entry.isIntersecting
-            if (heroVisible) onScroll()
-          },
-          { threshold: 0 },
-        )
-        heroObs.observe(heroEl)
-        cleanups.push(() => heroObs.disconnect())
-      }
-    }
 
     // 3. Below-the-fold mosaic staggered reveal via native IntersectionObserver
     const revealTimers: number[] = []
@@ -552,52 +504,55 @@ export default function HomeView({ locale }: { locale: Locale }) {
 
       <main className={`page${modalOpen ? ' is-receding' : ''}`}>
         <section
-          className="nh-hero relative flex flex-col justify-center items-center min-h-[clamp(580px,calc(100svh-60px),820px)] py-[48px] text-center"
+          className="nh-hero grid grid-cols-[minmax(0,1.85fr)_minmax(0,1fr)] gap-[16px] pt-[28px] pb-[40px] items-stretch max-[900px]:grid-cols-1"
           inert={modalOpen || undefined}
         >
-          <div className="nh-stage absolute top-0 bottom-0 left-[calc(50%-50vw)] w-[100vw] pointer-events-none" aria-hidden="true">
-            <ClientOnly>
-              <OrbitalGlobe />
-            </ClientOnly>
-          </div>
           <div
-            ref={copyRef}
-            className={`${s.copy} relative z-[2] flex flex-col items-center max-w-[640px] pointer-events-none [text-shadow:0_0_18px_var(--color-bg),0_0_6px_var(--color-bg)]`}
+            className={`${s.copy} relative flex flex-col justify-center items-start text-left min-h-[380px] rounded-[20px] border border-solid border-border-glass-strong bg-surface/85 backdrop-blur-[12px] p-[clamp(28px,5vw,56px)] shadow-[0_24px_60px_var(--color-shadow-light),inset_0_1px_0_var(--color-border-glass)] max-[900px]:min-h-0`}
           >
             <p className="eyebrow nh-role nh-reveal">{meta.role}</p>
             <h1 className="m-0 font-[inherit]">
               <span
                 ref={nameRef}
-                className="nh-name nh-reveal block min-h-[1.04em] font-public-sans text-[clamp(44px,8vw,84px)] font-semibold leading-[1.04] tracking-[-0.04em] text-text-primary"
+                className="nh-name nh-reveal block min-h-[1.04em] font-public-sans text-[clamp(40px,6.2vw,76px)] font-semibold leading-[1.04] tracking-[-0.04em] text-text-primary"
                 onMouseEnter={toggleDisplayName}
               >
                 {displayName}
               </span>
             </h1>
-            <p className="nh-intro nh-reveal max-w-[46ch] mt-[20px] mb-0 mx-0 text-[17px] leading-[1.65] text-pretty">
+            <p className="nh-intro nh-reveal max-w-[46ch] mt-[20px] mb-0 mx-0 text-[16px] sm:text-[17px] leading-[1.65] text-text-body text-pretty">
               {meta.intro}
             </p>
-            <div className="nh-actions nh-reveal flex flex-wrap justify-center gap-[12px] mt-[28px]">
+            <div className="nh-actions nh-reveal flex flex-wrap items-center justify-start gap-[12px] mt-[28px]">
               <a
                 href="#works"
-                className={`btn btn-primary ${s.cta} [text-shadow:none]`}
+                className={`btn btn-primary ${s.cta}`}
                 data-magnetic
                 onClick={scrollToMosaic}
               >
                 {meta.bookCall}
               </a>
+              <button
+                type="button"
+                className="btn bg-(--color-header-bg)"
+                data-magnetic
+                onClick={openAskAi}
+              >
+                {meta.askCta}
+              </button>
               <Link
                 href={`${base}/audit`}
-                className="btn bg-(--color-header-bg) [text-shadow:none]"
+                className="btn bg-(--color-header-bg)"
                 data-magnetic
               >
                 <span aria-hidden="true">&lt;/&gt;</span> {meta.auditCta}
               </Link>
             </div>
-            <p className="nh-availability nh-reveal mono mt-[20px] mb-0 mx-0 max-w-[40ch] text-[11px] tracking-[0.12em] uppercase">
+            <p className="nh-availability nh-reveal mono mt-[24px] mb-0 mx-0 text-[11px] tracking-[0.12em] uppercase text-text-dim">
               {meta.availability}
             </p>
           </div>
+          <HeroGlobeCard />
         </section>
 
         <section

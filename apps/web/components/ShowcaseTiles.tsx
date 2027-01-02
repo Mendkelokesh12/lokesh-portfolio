@@ -118,9 +118,20 @@ export default function ShowcaseTiles({ locale }: { locale: Locale }) {
       className={`grid w-full max-w-none m-0 p-0 grid-cols-[repeat(2,minmax(0,1fr))] gap-[16px] max-[767px]:grid-cols-[minmax(0,1fr)]${failed ? ' is-solo' : ''}`}
       aria-label={copy.region}
     >
-      <div className={`${s.tile} ${s.ask} col-span-full cursor-default justify-start`}>
+      <div
+        className={`${s.tile} ${s.ask} col-span-full cursor-pointer justify-start`}
+        onClick={() => openAsk()}
+      >
         <span className={TAG}>{dock.assistantLabel}</span>
-        <button type="button" className={PROMPT} aria-label={copy.askLabel} onClick={() => openAsk()}>
+        <button
+          type="button"
+          className={PROMPT}
+          aria-label={copy.askLabel}
+          onClick={(e) => {
+            e.stopPropagation()
+            openAsk()
+          }}
+        >
           <span className="min-w-0 overflow-hidden whitespace-nowrap text-ellipsis" aria-hidden="true">
             {typed}
           </span>
@@ -134,7 +145,15 @@ export default function ShowcaseTiles({ locale }: { locale: Locale }) {
         </button>
         <span className="flex flex-wrap gap-[8px]">
           {dock.suggestions.slice(0, 3).map((q) => (
-            <button key={q} type="button" className={CHIP} onClick={() => openAsk(q)}>
+            <button
+              key={q}
+              type="button"
+              className={CHIP}
+              onClick={(e) => {
+                e.stopPropagation()
+                openAsk(q)
+              }}
+            >
               {q}
             </button>
           ))}
